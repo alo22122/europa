@@ -36,7 +36,7 @@
 
   #hud-top {
     position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center;
-    pointer-events: none; z-index: 20; gap: 8px;
+    pointer-events: none; z-index: 20; gap: 8px; flex-wrap: wrap;
   }
   .pill {
     pointer-events: auto; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155;
@@ -50,23 +50,25 @@
   #hud-bottom {
     position: fixed; bottom: 10px; left: 10px; right: 10px; background: rgba(15, 23, 42, 0.95);
     border: 1px solid #334155; border-radius: 14px; padding: 12px 14px; z-index: 20;
-    display: none; flex-direction: column; gap: 10px; max-width: 780px; margin: 0 auto;
+    display: none; flex-direction: column; gap: 9px; max-width: 820px; margin: 0 auto;
   }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .split-group { display: flex; gap: 6px; }
   .split-btn {
-    padding: 8px 11px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
-    font-weight: 700; font-size: 13px; cursor: pointer;
+    padding: 7px 10px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
+    font-weight: 700; font-size: 12px; cursor: pointer;
   }
   .split-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-  .recruit-btn {
-    padding: 8px 11px; border-radius: 7px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff;
+  .act-btn {
+    padding: 7px 10px; border-radius: 7px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; color: #fff;
   }
   .btn-inf { background: #16a34a; }
   .btn-tank { background: #d97706; }
+  .btn-city { background: #0284c7; }
+  .btn-def { background: #4f46e5; }
   .btn-merge { background: #7c3aed; }
-  .recruit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .queue-bar { font-size: 12px; color: #38bdf8; font-weight: 600; }
+  .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .queue-bar { font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -86,6 +88,7 @@
   <div class="pill">
     <span id="playerName">Nation</span>
     <span style="color:#fbbf24;">💰 <span id="moneyVal">500</span> <small style="color:#94a3b8;" id="incomeVal">(+0/s)</small></span>
+    <span style="color:#4ade80;">👥 <span id="mpVal">20k</span> <small style="color:#94a3b8;" id="mpIncVal">(+0/s)</small></span>
     <span style="color:#38bdf8;">🏳️ <span id="provCount">0</span></span>
   </div>
   <div class="pill">
@@ -99,7 +102,7 @@
   <div class="row">
     <div>
       <strong id="selTitle" style="font-size:15px;">Provinz</strong>
-      <span id="selStats" style="font-size:13px; color:#94a3b8; margin-left:8px;"></span>
+      <span id="selStats" style="font-size:12px; color:#cbd5e1; margin-left:8px;"></span>
       <div class="queue-bar" id="queueStatus"></div>
     </div>
     <div class="split-group">
@@ -110,13 +113,17 @@
     </div>
   </div>
   <div class="row" id="ownActions">
-    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <button class="recruit-btn btn-inf" id="buyInf1">+1k Männer (20💰 | 4s)</button>
-      <button class="recruit-btn btn-inf" id="buyInf10">+10k Männer (180💰 | 10s)</button>
-      <button class="recruit-btn btn-tank" id="buyTank10">+10 Panzer (250💰 | 12s)</button>
-      <button class="recruit-btn btn-tank" id="buyTank50">+50 Panzer (1100💰 | 22s)</button>
+    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+      <button class="act-btn btn-inf" id="buyInf1">+1k Männer (20💰 1k👥 | 4s)</button>
+      <button class="act-btn btn-inf" id="buyInf10">+10k Männer (180💰 10k👥 | 10s)</button>
+      <button class="act-btn btn-tank" id="buyTank10">+10 Panzer (250💰 500👥 | 12s)</button>
+      <button class="act-btn btn-tank" id="buyTank50">+50 Panzer (1100💰 2.5k👥 | 22s)</button>
     </div>
-    <button class="recruit-btn btn-merge" id="mergeBtn">🔗 Nachbarn mergen</button>
+    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+      <button class="act-btn btn-city" id="upgCity">🏙️ Stadt +1 (120💰)</button>
+      <button class="act-btn btn-def" id="upgDef">🛡️ Defense +1 (100💰)</button>
+      <button class="act-btn btn-merge" id="mergeBtn">🔗 Mergen</button>
+    </div>
   </div>
 </div>
 
@@ -125,7 +132,6 @@
   const canvas = document.getElementById('map');
   const ctx = canvas.getContext('2d');
 
-  // Echte Länder-Zuordnung über ISO-Codes aus Natural Earth GeoJSON
   const NATIONS = [
     { id: 'DEU', name: 'Deutschland', color: '#475569', capLon: 13.4, capLat: 52.5 },
     { id: 'FRA', name: 'Frankreich', color: '#2563eb', capLon: 2.35, capLat: 48.85 },
@@ -162,7 +168,6 @@
     'SVK': 'CZE', 'SVN': 'HRV', 'BIH': 'SRB', 'MNE': 'SRB', 'MKD': 'GRC', 'ALB': 'GRC', 'MDA': 'ROU', 'LUX': 'BEL'
   };
 
-  // Mercator-Projektion für echte Weltkarte (Fokus Europa + Nordafrika + Naher Osten)
   const LON_MIN = -12, LON_MAX = 52;
   const LAT_MIN = 33, LAT_MAX = 71;
   const MAP_W = 2400, MAP_H = 1750;
@@ -179,7 +184,6 @@
     return [x, y];
   }
 
-  let countriesGeo = [];
   let provinces = [];
   let marches = [];
   let combats = [];
@@ -191,7 +195,6 @@
   let started = false;
   let cam = { x: 0, y: 0, scale: 0.65 };
 
-  // Echte GeoJSON-Daten laden (Natural Earth 50m)
   async function loadRealWorldMap() {
     const urls = [
       'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson',
@@ -205,13 +208,12 @@
       } catch (e) {}
     }
     if (!geo) {
-      document.getElementById('loadStatus').textContent = 'Fehler beim Laden der GeoJSON-Karte. Bitte Internetverbindung prüfen und neu laden.';
+      document.getElementById('loadStatus').textContent = 'Fehler beim Laden der GeoJSON-Karte. Bitte Internetverbindung prüfen.';
       return;
     }
 
-    // Alle Länder im Europa-Ausschnitt projizieren & speichern
     const validIds = new Set(NATIONS.map(n => n.id));
-    const countryPolys = []; // { nationId, rings: [ [[x,y], ...] ] }
+    const countryPolys = [];
 
     geo.features.forEach(feat => {
       let iso = feat.properties.ISO_A3 || feat.properties.ADM0_A3;
@@ -235,9 +237,6 @@
       });
     });
 
-    countriesGeo = countryPolys;
-
-    // Punkt-in-Polygon Test
     function pointInRing(px, py, ring) {
       let inside = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -248,8 +247,8 @@
       return inside;
     }
 
-    // Feines Raster über echte Ländergrenzen legen, um 320+ echte Teil-Provinzen je Land zu erzeugen
-    const STEP = 10;
+    // Feines 8px-Raster für gestochen scharfe Provinzen ohne schwarze Balken
+    const STEP = 8;
     const cols = Math.floor(MAP_W / STEP);
     const rows = Math.floor(MAP_H / STEP);
     const nationGrid = new Array(cols * rows).fill(null);
@@ -267,7 +266,6 @@
       }
     }
 
-    // Provinz-Zentren innerhalb jedes Landes verteilen
     const seeds = [];
     let rng = 2026;
     const rand = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
@@ -278,18 +276,17 @@
     });
 
     let tries = 0;
-    while (seeds.length < 340 && tries < 18000) {
+    while (seeds.length < 340 && tries < 22000) {
       tries++;
       const c = Math.floor(rand() * cols);
       const r = Math.floor(rand() * rows);
       const nat = nationGrid[r * cols + c];
       if (!nat) continue;
       const wx = c * STEP + STEP / 2, wy = r * STEP + STEP / 2;
-      if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 48)) continue;
+      if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 46)) continue;
       seeds.push({ x: wx, y: wy, nation: nat, isCapital: false });
     }
 
-    // Jede Zelle innerhalb desselben Landes der nächsten Provinz-Saat zuordnen
     const provGrid = new Int16Array(cols * rows).fill(-1);
     for (let r = 0; r < rows; r++) {
       const wy = r * STEP + STEP / 2;
@@ -311,9 +308,11 @@
       id,
       owner: s.nation,
       isCapital: s.isCapital,
-      infantry: s.isCapital ? 5000 : 0, // Start: nur 5k Männer in den Hauptstädten!
+      infantry: s.isCapital ? 5000 : 0, // Start: nur 5k Männer in Hauptstädten, sonst 0!
       tanks: 0,
-      queue: [], // Zeitbasierte Ausbildungs-Warteschlange
+      cityLevel: s.isCapital ? 2 : 1,
+      defLevel: s.isCapital ? 1 : 0,
+      queue: [],
       neighbors: new Set(),
       cells: [],
       cx: s.x,
@@ -324,7 +323,7 @@
       for (let c = 0; c < cols; c++) {
         const id = provGrid[r * cols + c];
         if (id < 0) continue;
-        provinces[id].cells.push([c * STEP, r * STEP]);
+        provinces[id].cells.push([c, r]);
         for (const [dc, dr] of [[1,0],[0,1],[1,1],[-1,1]]) {
           const nc = c + dc, nr = r + dr;
           if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
@@ -341,7 +340,7 @@
     provinces.forEach(p => {
       if (p.cells.length > 0) {
         let sx = 0, sy = 0;
-        p.cells.forEach(([x, y]) => { sx += x; sy += y; });
+        p.cells.forEach(([c, r]) => { sx += c * STEP; sy += r * STEP; });
         p.cx = sx / p.cells.length + STEP / 2;
         p.cy = sy / p.cells.length + STEP / 2;
       }
@@ -353,10 +352,10 @@
     window._STEP = STEP;
 
     NATIONS.forEach(n => {
-      nationState[n.id] = { money: 500, provokedBy: new Set() };
+      nationState[n.id] = { money: 500, manpower: 20000, provokedBy: new Set() };
     });
 
-    document.getElementById('loadStatus').textContent = `1:1 Europakarte geladen (${provinces.length} Provinzen). Wähle deine Nation:`;
+    document.getElementById('loadStatus').textContent = `1:1 Europakarte geladen (${provinces.length} sichtbare Provinzen). Wähle deine Nation:`;
     const startBtn = document.getElementById('startBtn');
     startBtn.disabled = false;
     startBtn.textContent = 'Spiel starten';
@@ -384,7 +383,7 @@
       started = true;
       const cap = provinces.find(p => p.owner === playerNation && p.isCapital);
       if (cap) {
-        cam.scale = 1.1;
+        cam.scale = 1.15;
         cam.x = canvas.width / 2 - cap.cx * cam.scale;
         cam.y = canvas.height / 2 - cap.cy * cam.scale;
       }
@@ -400,7 +399,7 @@
     from.infantry -= sendInf;
     from.tanks -= sendTanks;
 
-    // Besetzte Feindprovinz -> SOFORTIGER Frontlinien-Kampf (keine Reisezeit!)
+    // Gegnerische Provinz mit Verteidigern -> SOFORTIGER Frontlinien-Kampf (keine Reisezeit!)
     if (to.owner !== playerNation && (to.infantry > 0 || to.tanks > 0)) {
       nationState[to.owner].provokedBy.add(playerNation);
       let existing = combats.find(c => c.fromId === from.id && c.toId === to.id && c.attOwner === playerNation);
@@ -426,7 +425,7 @@
     if (!started || gameSpeed === 0) return;
     const sdt = dt * gameSpeed;
 
-    // Zeitbasierte Ausbildungs-Warteschlange in allen Provinzen abarbeiten
+    // Zeitbasierte Ausbildungs-Warteschlange (kein sofortiges Spawnen!)
     provinces.forEach(p => {
       if (p.queue.length > 0) {
         const item = p.queue[0];
@@ -439,16 +438,32 @@
       }
     });
 
-    // Wirtschaft
+    // Geld & Manpower durch Städte generieren
     econTimer += sdt;
     if (econTimer >= 1.0) {
       econTimer -= 1.0;
-      const counts = {};
-      provinces.forEach(p => { counts[p.owner] = (counts[p.owner] || 0) + 1; });
-      Object.keys(nationState).forEach(nid => { nationState[nid].money += (counts[nid] || 0) * 4; });
+      const stats = {};
+      Object.keys(nationState).forEach(nid => { stats[nid] = { provs: 0, moneyInc: 0, mpInc: 0 }; });
+
+      provinces.forEach(p => {
+        const s = stats[p.owner];
+        if (!s) return;
+        s.provs += 1;
+        s.moneyInc += 3 + p.cityLevel * 3;
+        s.mpInc += 120 + p.cityLevel * 180;
+      });
+
+      Object.keys(nationState).forEach(nid => {
+        nationState[nid].money += stats[nid].moneyInc;
+        nationState[nid].manpower += stats[nid].mpInc;
+      });
+
+      const ps = stats[playerNation];
       document.getElementById('moneyVal').textContent = Math.floor(nationState[playerNation].money);
-      document.getElementById('incomeVal').textContent = `(+${(counts[playerNation] || 0) * 4}/s)`;
-      document.getElementById('provCount').textContent = counts[playerNation] || 0;
+      document.getElementById('incomeVal').textContent = `(+${ps.moneyInc}/s)`;
+      document.getElementById('mpVal').textContent = formatNum(nationState[playerNation].manpower);
+      document.getElementById('mpIncVal').textContent = `(+${formatNum(ps.mpInc)}/s)`;
+      document.getElementById('provCount').textContent = ps.provs;
     }
 
     // Märsche
@@ -472,7 +487,7 @@
       }
     }
 
-    // Langsamer Frontlinien-Kampf (100 Panzer = 10k Männer Basis, 2.5x Anti-Infanterie-Stärke)
+    // Langsamer Frontlinien-Kampf inkl. Provinz-Defense-Level (+25% je Level)
     for (let i = combats.length - 1; i >= 0; i--) {
       const c = combats[i];
       const def = provinces[c.toId];
@@ -483,13 +498,14 @@
         continue;
       }
 
+      const defBonus = 1 + def.defLevel * 0.25;
       const attVsInf = (c.attInf * 0.08) + (c.attTanks * 100 * 2.5 * 0.08);
       const attVsTank = (c.attInf * 0.08) + (c.attTanks * 100 * 0.08);
-      const defVsInf = (def.infantry * 0.09) + (def.tanks * 100 * 2.5 * 0.09);
-      const defVsTank = (def.infantry * 0.09) + (def.tanks * 100 * 0.09);
+      const defVsInf = ((def.infantry * 0.085) + (def.tanks * 100 * 2.5 * 0.085)) * defBonus;
+      const defVsTank = ((def.infantry * 0.085) + (def.tanks * 100 * 0.085)) * defBonus;
 
-      if (def.infantry > 0) def.infantry = Math.max(0, def.infantry - attVsInf * sdt);
-      else def.tanks = Math.max(0, def.tanks - (attVsTank / 100) * sdt);
+      if (def.infantry > 0) def.infantry = Math.max(0, def.infantry - (attVsInf / defBonus) * sdt);
+      else def.tanks = Math.max(0, def.tanks - ((attVsTank / 100) / defBonus) * sdt);
 
       if (c.attInf > 0) c.attInf = Math.max(0, c.attInf - defVsInf * sdt);
       else c.attTanks = Math.max(0, c.attTanks - (defVsTank / 100) * sdt);
@@ -497,6 +513,7 @@
       if (def.infantry <= 0 && def.tanks <= 0) {
         def.owner = c.attOwner;
         def.queue = [];
+        def.defLevel = Math.max(0, def.defLevel - 1);
         def.infantry = Math.floor(c.attInf);
         def.tanks = Math.floor(c.attTanks);
         combats.splice(i, 1);
@@ -507,29 +524,44 @@
       }
     }
 
-    // Passive Verteidigungs-KI (bildet ebenfalls über Zeit aus & greift nur zurück an)
+    // Passive Verteidigungs-KI: baut Städte/Defense aus & rekrutiert NUR über Warteschlange wenn provoziert (kein passives Spammen!)
     aiTimer += sdt;
-    if (aiTimer >= 3.0) {
-      aiTimer -= 3.0;
+    if (aiTimer >= 4.0) {
+      aiTimer -= 4.0;
       NATIONS.forEach(n => {
         if (n.id === playerNation) return;
         const st = nationState[n.id];
         const own = provinces.filter(p => p.owner === n.id);
         if (!own.length) return;
-        if (st.money >= 180) {
+
+        // Friedliche KI investiert in Wirtschaft & Defense
+        if (st.money >= 220) {
           const target = own[Math.floor(Math.random() * own.length)];
-          if (target.queue.length < 2) {
-            target.queue.push({ inf: 5000, tanks: 0, remaining: 6, total: 6 });
-            st.money -= 90;
+          if (target.cityLevel < 3) {
+            target.cityLevel += 1;
+            st.money -= 120;
+          } else if (target.defLevel < 3) {
+            target.defLevel += 1;
+            st.money -= 100;
           }
         }
+
+        // Nur wenn das Land angegriffen wurde, bildet es Truppen über Zeit aus und schlägt zurück
         if (st.provokedBy.size > 0) {
+          if (st.money >= 180 && st.manpower >= 10000) {
+            const target = own[Math.floor(Math.random() * own.length)];
+            if (target.queue.length < 1) {
+              target.queue.push({ inf: 10000, tanks: 0, remaining: 10, total: 10 });
+              st.money -= 180;
+              st.manpower -= 10000;
+            }
+          }
           for (const p of own) {
-            if (p.infantry >= 8000) {
+            if (p.infantry >= 7000) {
               for (const nid of p.neighbors) {
                 const nb = provinces[nid];
                 if (st.provokedBy.has(nb.owner)) {
-                  const send = Math.floor(p.infantry * 0.7);
+                  const send = Math.floor(p.infantry * 0.75);
                   p.infantry -= send;
                   combats.push({ fromId: p.id, toId: nb.id, attOwner: n.id, attInf: send, attTanks: 0 });
                   break;
@@ -595,59 +627,78 @@
     const nationColor = {};
     NATIONS.forEach(n => { nationColor[n.id] = n.color; });
 
-    // 1. Echte Küstenlinien & Länderflächen als hochauflösende Vektor-Polygone füllen
-    countriesGeo.forEach(cp => {
-      ctx.fillStyle = nationColor[cp.nationId] || '#334155';
-      ctx.beginPath();
-      cp.ring.forEach(([x, y], i) => {
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fill();
-    });
+    const STEP = window._STEP || 8;
+    const grid = window._provGrid;
+    const cols = window._cols;
+    const rows = window._rows;
 
-    // 2. Eroberte Provinzen & Provinzgrenzen zeichnen
-    const STEP = window._STEP || 10;
-    provinces.forEach(p => {
-      ctx.fillStyle = nationColor[p.owner] || '#475569';
-      for (const [cx, cy] of p.cells) {
-        ctx.fillRect(cx, cy, STEP + 0.6, STEP + 0.6);
-      }
-      if (selectedProv) {
-        if (p.id === selectedProv.id) {
-          ctx.fillStyle = 'rgba(255,255,255,0.28)';
-          for (const [cx, cy] of p.cells) ctx.fillRect(cx, cy, STEP, STEP);
-        } else if (selectedProv.owner === playerNation && selectedProv.neighbors.has(p.id)) {
-          ctx.fillStyle = p.owner === playerNation ? 'rgba(56,189,248,0.24)' : 'rgba(248,113,113,0.30)';
-          for (const [cx, cy] of p.cells) ctx.fillRect(cx, cy, STEP, STEP);
+    // 1. Provinzen & klare Provinzgrenzen zeichnen (ohne schwarze Balken!)
+    if (grid) {
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const id = grid[r * cols + c];
+          if (id < 0) continue;
+          const p = provinces[id];
+          const px = c * STEP, py = r * STEP;
+
+          ctx.fillStyle = nationColor[p.owner] || '#475569';
+          ctx.fillRect(px, py, STEP + 0.5, STEP + 0.5);
+
+          // Klare Provinzgrenzen (heller/abgestimmter Kontrast statt hässlicher schwarzer Linien)
+          const rightId = c + 1 < cols ? grid[r * cols + (c + 1)] : -1;
+          const downId = r + 1 < rows ? grid[(r + 1) * cols + c] : -1;
+          const leftId = c - 1 >= 0 ? grid[r * cols + (c - 1)] : -1;
+          const upId = r - 1 >= 0 ? grid[(r - 1) * cols + c] : -1;
+
+          if (rightId !== id) {
+            ctx.fillStyle = rightId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[rightId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.38)');
+            ctx.fillRect(px + STEP - 1.2, py, 1.2, STEP);
+          }
+          if (downId !== id) {
+            ctx.fillStyle = downId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[downId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.38)');
+            ctx.fillRect(px, py + STEP - 1.2, STEP, 1.2);
+          }
+          if (leftId < 0) {
+            ctx.fillStyle = 'rgba(148, 197, 255, 0.35)';
+            ctx.fillRect(px, py, 1.2, STEP);
+          }
+          if (upId < 0) {
+            ctx.fillStyle = 'rgba(148, 197, 255, 0.35)';
+            ctx.fillRect(px, py, STEP, 1.2);
+          }
         }
       }
-    });
+    }
 
-    // 3. Echte äußere Ländergrenzen & Küstenlinien gestochen scharf nachziehen
-    countriesGeo.forEach(cp => {
-      ctx.strokeStyle = '#040914';
-      ctx.lineWidth = 2.0;
-      ctx.beginPath();
-      cp.ring.forEach(([x, y], i) => {
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.stroke();
-    });
+    // 2. Auswahl & erreichbare Nachbarprovinzen hervorheben
+    if (selectedProv) {
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      for (const [c, r] of selectedProv.cells) ctx.fillRect(c * STEP, r * STEP, STEP, STEP);
 
-    // 4. Hauptstadt-Sterne, Ausbildungs-Fortschritt & Truppen-Sprites
+      if (selectedProv.owner === playerNation) {
+        selectedProv.neighbors.forEach(nid => {
+          const nb = provinces[nid];
+          ctx.fillStyle = nb.owner === playerNation ? 'rgba(56,189,248,0.24)' : 'rgba(248,113,113,0.32)';
+          for (const [c, r] of nb.cells) ctx.fillRect(c * STEP, r * STEP, STEP, STEP);
+        });
+      }
+    }
+
+    // 3. Hauptstadt-Sterne, Stadt/Defense-Icons, Ausbildungsbalken & Truppen
     provinces.forEach(p => {
       if (p.isCapital) {
         ctx.fillStyle = '#fde047';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('★', p.cx, p.cy - 16);
+      } else if (p.cityLevel > 1 || p.defLevel > 0) {
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.font = '9px sans-serif';
+        ctx.textAlign = 'center';
+        const tag = `${p.cityLevel > 1 ? '🏙️' + p.cityLevel : ''}${p.defLevel > 0 ? '🛡️' + p.defLevel : ''}`;
+        ctx.fillText(tag, p.cx, p.cy - 14);
       }
 
-      // Ausbildungsbalken anzeigen, wenn gerade rekrutiert wird
       if (p.queue.length > 0) {
         const q = p.queue[0];
         const pct = 1 - (q.remaining / q.total);
@@ -674,7 +725,7 @@
       }
     });
 
-    // 5. Märsche & Frontlinien-Gefechte
+    // 4. Märsche & Frontlinien-Gefechte
     marches.forEach(m => {
       const a = provinces[m.fromId], b = provinces[m.toId];
       const cx = a.cx + (b.cx - a.cx) * m.progress;
@@ -719,7 +770,8 @@
     const nat = NATIONS.find(n => n.id === selectedProv.owner);
     document.getElementById('selTitle').textContent = `${nat.name} ${selectedProv.isCapital ? '★ Hauptstadt' : 'Provinz'}`;
     document.getElementById('selTitle').style.color = nat.color;
-    document.getElementById('selStats').textContent = `Männer: ${formatNum(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)}`;
+    document.getElementById('selStats').textContent =
+      `Männer: ${formatNum(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)} | 🏙️ Stadt Lv.${selectedProv.cityLevel} | 🛡️ Defense Lv.${selectedProv.defLevel} (+${selectedProv.defLevel * 25}%)`;
 
     const qEl = document.getElementById('queueStatus');
     if (selectedProv.queue.length > 0) {
@@ -733,26 +785,56 @@
     const isOwn = selectedProv.owner === playerNation;
     document.getElementById('ownActions').style.display = isOwn ? 'flex' : 'none';
     if (isOwn) {
-      const m = nationState[playerNation].money;
-      document.getElementById('buyInf1').disabled = m < 20;
-      document.getElementById('buyInf10').disabled = m < 180;
-      document.getElementById('buyTank10').disabled = m < 250;
-      document.getElementById('buyTank50').disabled = m < 1100;
+      const st = nationState[playerNation];
+      const cityCost = 120 * selectedProv.cityLevel;
+      const defCost = 100 * (selectedProv.defLevel + 1);
+
+      document.getElementById('buyInf1').disabled = st.money < 20 || st.manpower < 1000;
+      document.getElementById('buyInf10').disabled = st.money < 180 || st.manpower < 10000;
+      document.getElementById('buyTank10').disabled = st.money < 250 || st.manpower < 500;
+      document.getElementById('buyTank50').disabled = st.money < 1100 || st.manpower < 2500;
+
+      const cityBtn = document.getElementById('upgCity');
+      cityBtn.textContent = selectedProv.cityLevel >= 5 ? '🏙️ Stadt Max' : `🏙️ Stadt +1 (${cityCost}💰)`;
+      cityBtn.disabled = selectedProv.cityLevel >= 5 || st.money < cityCost;
+
+      const defBtn = document.getElementById('upgDef');
+      defBtn.textContent = selectedProv.defLevel >= 5 ? '🛡️ Defense Max' : `🛡️ Defense +1 (${defCost}💰)`;
+      defBtn.disabled = selectedProv.defLevel >= 5 || st.money < defCost;
     }
   }
 
-  // Zeitbasierte Rekrutierung in die Warteschlange einreihen
-  function queueUnit(cost, inf, tanks, duration) {
+  function queueUnit(costMoney, costMp, inf, tanks, duration) {
     if (!selectedProv || selectedProv.owner !== playerNation) return;
-    if (nationState[playerNation].money < cost) return;
-    nationState[playerNation].money -= cost;
+    const st = nationState[playerNation];
+    if (st.money < costMoney || st.manpower < costMp) return;
+    st.money -= costMoney;
+    st.manpower -= costMp;
     selectedProv.queue.push({ inf, tanks, remaining: duration, total: duration });
     updateBottomPanel();
   }
-  document.getElementById('buyInf1').onclick = () => queueUnit(20, 1000, 0, 4);
-  document.getElementById('buyInf10').onclick = () => queueUnit(180, 10000, 0, 10);
-  document.getElementById('buyTank10').onclick = () => queueUnit(250, 0, 10, 12);
-  document.getElementById('buyTank50').onclick = () => queueUnit(1100, 0, 50, 22);
+  document.getElementById('buyInf1').onclick = () => queueUnit(20, 1000, 1000, 0, 4);
+  document.getElementById('buyInf10').onclick = () => queueUnit(180, 10000, 10000, 0, 10);
+  document.getElementById('buyTank10').onclick = () => queueUnit(250, 500, 0, 10, 12);
+  document.getElementById('buyTank50').onclick = () => queueUnit(1100, 2500, 0, 50, 22);
+
+  document.getElementById('upgCity').onclick = () => {
+    if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.cityLevel >= 5) return;
+    const cost = 120 * selectedProv.cityLevel;
+    if (nationState[playerNation].money < cost) return;
+    nationState[playerNation].money -= cost;
+    selectedProv.cityLevel += 1;
+    updateBottomPanel();
+  };
+
+  document.getElementById('upgDef').onclick = () => {
+    if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.defLevel >= 5) return;
+    const cost = 100 * (selectedProv.defLevel + 1);
+    if (nationState[playerNation].money < cost) return;
+    nationState[playerNation].money -= cost;
+    selectedProv.defLevel += 1;
+    updateBottomPanel();
+  };
 
   document.getElementById('mergeBtn').onclick = () => {
     if (!selectedProv || selectedProv.owner !== playerNation) return;
@@ -789,7 +871,7 @@
   function handleTap(clientX, clientY) {
     const wx = (clientX - cam.x) / cam.scale;
     const wy = (clientY - cam.y) / cam.scale;
-    const STEP = window._STEP || 10;
+    const STEP = window._STEP || 8;
     const c = Math.floor(wx / STEP), r = Math.floor(wy / STEP);
     let clicked = null;
     if (window._provGrid && c >= 0 && c < window._cols && r >= 0 && r < window._rows) {
@@ -830,7 +912,7 @@
       if (lastPinchDist > 0) {
         const factor = dist / lastPinchDist;
         const midX = (p1.x + p2.x) / 2, midY = (p1.y + p2.y) / 2;
-        const newScale = Math.min(3.0, Math.max(0.35, cam.scale * factor));
+        const newScale = Math.min(3.2, Math.max(0.35, cam.scale * factor));
         cam.x = midX - (midX - cam.x) * (newScale / cam.scale);
         cam.y = midY - (midY - cam.y) * (newScale / cam.scale);
         cam.scale = newScale;
@@ -848,7 +930,7 @@
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    const newScale = Math.min(3.0, Math.max(0.35, cam.scale * factor));
+    const newScale = Math.min(3.2, Math.max(0.35, cam.scale * factor));
     cam.x = e.clientX - (e.clientX - cam.x) * (newScale / cam.scale);
     cam.y = e.clientY - (e.clientY - cam.y) * (newScale / cam.scale);
     cam.scale = newScale;
