@@ -6,16 +6,21 @@
 <title>Control Europe – Real Geographic Map</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #071224; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #f8fafc; touch-action: none; }
+  html, body {
+    position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #071224; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #f8fafc; touch-action: none;
+  }
   canvas { display: block; width: 100%; height: 100%; }
 
+  /* Start-Lobby */
   #lobby {
-    position: fixed; inset: 0; background: rgba(7, 18, 36, 0.88); backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    position: fixed; inset: 0; background: rgba(7, 18, 36, 0.9); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
   }
   .lobby-card {
     background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 20px;
-    width: 100%; max-width: 540px; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    width: 100%; max-width: 540px; box-shadow: 0 24px 60px rgba(0,0,0,0.8);
   }
   .lobby-card h1 { font-size: 22px; margin-bottom: 6px; color: #38bdf8; }
   .lobby-card p { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
@@ -34,56 +39,86 @@
   }
   .start-btn:disabled { opacity: 0.5; cursor: wait; }
 
+  /* Feste Top-HUD (kann nicht verschwinden) */
   #hud-top {
     position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center;
-    pointer-events: none; z-index: 20; gap: 8px; flex-wrap: wrap;
+    pointer-events: none; z-index: 40; gap: 8px; flex-wrap: wrap;
   }
   .pill {
-    pointer-events: auto; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155;
+    pointer-events: auto; background: rgba(15, 23, 42, 0.94); border: 1px solid #334155;
     padding: 8px 14px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
   }
   .btn-sm {
     background: #334155; border: none; color: #e2e8f0; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .btn-sm.active { background: #0284c7; color: #fff; }
 
+  /* Feste Bottom-HUD */
   #hud-bottom {
-    position: fixed; bottom: 10px; left: 10px; right: 10px; background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #334155; border-radius: 14px; padding: 12px 14px; z-index: 20;
-    display: none; flex-direction: column; gap: 9px; max-width: 820px; margin: 0 auto;
+    position: fixed; bottom: 12px; left: 12px; right: 12px; background: rgba(15, 23, 42, 0.96);
+    border: 1px solid #334155; border-radius: 14px; padding: 12px 16px; z-index: 40;
+    display: none; flex-direction: column; gap: 10px; max-width: 820px; margin: 0 auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.65);
   }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .split-group { display: flex; gap: 6px; }
   .split-btn {
-    padding: 7px 10px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
+    padding: 7px 11px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
     font-weight: 700; font-size: 12px; cursor: pointer;
   }
   .split-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
   .act-btn {
-    padding: 7px 10px; border-radius: 7px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; color: #fff;
+    padding: 9px 13px; border-radius: 8px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff;
   }
-  .btn-inf { background: #16a34a; }
-  .btn-tank { background: #d97706; }
+  .btn-army { background: #16a34a; font-size: 14px; }
   .btn-city { background: #0284c7; }
   .btn-def { background: #4f46e5; }
   .btn-merge { background: #7c3aed; }
   .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   .queue-bar { font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px; }
+
+  /* Armee-Ausbildungs-Menü (Modal) */
+  #armyModal {
+    position: fixed; inset: 0; background: rgba(7, 18, 36, 0.78); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px;
+  }
+  .modal-card {
+    background: #0f172a; border: 1px solid #475569; border-radius: 16px; padding: 18px;
+    width: 100%; max-width: 520px; box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-header h2 { font-size: 18px; color: #38bdf8; }
+  .close-btn { background: #334155; border: none; color: #fff; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .unit-section { margin-bottom: 14px; }
+  .unit-section h3 { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .unit-card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px;
+    display: flex; flex-direction: column; gap: 4px; text-align: left; color: #f8fafc; cursor: pointer;
+  }
+  .unit-card:hover:not(:disabled) { border-color: #38bdf8; }
+  .unit-card:disabled { opacity: 0.4; cursor: not-allowed; }
+  .unit-title { font-weight: 800; font-size: 14px; }
+  .unit-meta { font-size: 12px; color: #cbd5e1; }
+  .unit-desc { font-size: 11px; color: #94a3b8; }
 </style>
 </head>
 <body>
 
 <canvas id="map"></canvas>
 
+<!-- Start-Lobby -->
 <div id="lobby">
   <div class="lobby-card">
     <h1>Control Europe – Real Map</h1>
-    <p id="loadStatus">Lade echte 1:1 Welt- &amp; Europakarte (Natural Earth GeoJSON)...</p>
+    <p id="loadStatus">Lade echte 1:1 Europakarte (Natural Earth GeoJSON)...</p>
     <div class="country-grid" id="countryList"></div>
     <button class="start-btn" id="startBtn" disabled>Karte wird geladen...</button>
   </div>
 </div>
 
+<!-- Obere HUD -->
 <div id="hud-top">
   <div class="pill">
     <span id="playerName">Nation</span>
@@ -98,6 +133,7 @@
   </div>
 </div>
 
+<!-- Untere Provinz-Steuerung -->
 <div id="hud-bottom">
   <div class="row">
     <div>
@@ -113,16 +149,67 @@
     </div>
   </div>
   <div class="row" id="ownActions">
-    <div style="display:flex; gap:5px; flex-wrap:wrap;">
-      <button class="act-btn btn-inf" id="buyInf1">+1k Männer (20💰 1k👥 | 4s)</button>
-      <button class="act-btn btn-inf" id="buyInf10">+10k Männer (180💰 10k👥 | 10s)</button>
-      <button class="act-btn btn-tank" id="buyTank10">+10 Panzer (250💰 500👥 | 12s)</button>
-      <button class="act-btn btn-tank" id="buyTank50">+50 Panzer (1100💰 2.5k👥 | 22s)</button>
-    </div>
-    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+    <button class="act-btn btn-army" id="openArmyMenuBtn">🎖️ Armee ausbilden</button>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="act-btn btn-city" id="upgCity">🏙️ Stadt +1 (120💰)</button>
       <button class="act-btn btn-def" id="upgDef">🛡️ Defense +1 (100💰)</button>
       <button class="act-btn btn-merge" id="mergeBtn">🔗 Mergen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Armee-Ausbildungs-Menü -->
+<div id="armyModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>🎖️ Armee ausbilden</h2>
+      <button class="close-btn" id="closeArmyMenuBtn">Schließen ✕</button>
+    </div>
+
+    <div class="unit-section">
+      <h3>🪖 Männer (Infanterie)</h3>
+      <div class="unit-grid">
+        <button class="unit-card" id="mBuyInf1">
+          <span class="unit-title">+1.000 Männer</span>
+          <span class="unit-meta">20 💰 | 1k 👥 | ⏱️ 4s</span>
+          <span class="unit-desc">Leichte Infanterie-Einheit</span>
+        </button>
+        <button class="unit-card" id="mBuyInf10">
+          <span class="unit-title">+10.000 Männer</span>
+          <span class="unit-meta">180 💰 | 10k 👥 | ⏱️ 10s</span>
+          <span class="unit-desc">Große Infanterie-Division</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="unit-section">
+      <h3>🛡️ Panzer (Gepanzerte Einheiten)</h3>
+      <div class="unit-grid">
+        <button class="unit-card" id="mBuyTank10">
+          <span class="unit-title">+10 Panzer</span>
+          <span class="unit-meta">250 💰 | 500 👥 | ⏱️ 12s</span>
+          <span class="unit-desc">100 Panzer = 10k Männer (2.5x vs Inf.)</span>
+        </button>
+        <button class="unit-card" id="mBuyTank50">
+          <span class="unit-title">+50 Panzer</span>
+          <span class="unit-meta">1100 💰 | 2.5k 👥 | ⏱️ 22s</span>
+          <span class="unit-desc">Schwere Panzer-Brigade</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="unit-section" style="margin-bottom:0;">
+      <h3>🔒 Weitere Einheiten (Kommen als Nächstes)</h3>
+      <div class="unit-grid">
+        <button class="unit-card" disabled>
+          <span class="unit-title">Slot 3 – Gesperrt</span>
+          <span class="unit-desc">Wird im nächsten Schritt hinzugefügt</span>
+        </button>
+        <button class="unit-card" disabled>
+          <span class="unit-title">Slot 4 – Gesperrt</span>
+          <span class="unit-desc">Wird im nächsten Schritt hinzugefügt</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -131,6 +218,7 @@
 (() => {
   const canvas = document.getElementById('map');
   const ctx = canvas.getContext('2d');
+  let dpr = Math.min(2, window.devicePixelRatio || 1);
 
   const NATIONS = [
     { id: 'DEU', name: 'Deutschland', color: '#475569', capLon: 13.4, capLat: 52.5 },
@@ -216,9 +304,15 @@
     const countryPolys = [];
 
     geo.features.forEach(feat => {
-      let iso = feat.properties.ISO_A3 || feat.properties.ADM0_A3;
-      if (ISO_MAP[iso]) iso = ISO_MAP[iso];
-      if (!validIds.has(iso)) return;
+      const p = feat.properties;
+      // Fix für Frankreich & Norwegen (haben in Natural Earth oft ISO_A3 = "-99", aber ADM0_A3 = "FRA" / "NOR")
+      const candidates = [p.ISO_A3, p.ADM0_A3, p.SOV_A3, p.BRK_A3].filter(Boolean);
+      let iso = null;
+      for (const c of candidates) {
+        if (validIds.has(c)) { iso = c; break; }
+        if (ISO_MAP[c]) { iso = ISO_MAP[c]; break; }
+      }
+      if (!iso) return;
 
       const geom = feat.geometry;
       const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
@@ -228,7 +322,10 @@
         const projRing = [];
         let inBounds = false;
         for (const [lon, lat] of outer) {
-          if (lon >= LON_MIN - 2 && lon <= LON_MAX + 2 && lat >= LAT_MIN - 2 && lat <= LAT_MAX + 2) inBounds = true;
+          // Überseegebiete wie Französisch-Guayana ausfiltern, nur Europa-Teil nehmen
+          if (lon >= LON_MIN - 2 && lon <= LON_MAX + 2 && lat >= LAT_MIN - 2 && lat <= LAT_MAX + 2) {
+            inBounds = true;
+          }
           projRing.push(project(lon, lat));
         }
         if (inBounds && projRing.length >= 3) {
@@ -247,8 +344,7 @@
       return inside;
     }
 
-    // Feines 8px-Raster für gestochen scharfe Provinzen ohne schwarze Balken
-    const STEP = 8;
+    const STEP = 7;
     const cols = Math.floor(MAP_W / STEP);
     const rows = Math.floor(MAP_H / STEP);
     const nationGrid = new Array(cols * rows).fill(null);
@@ -276,14 +372,14 @@
     });
 
     let tries = 0;
-    while (seeds.length < 340 && tries < 22000) {
+    while (seeds.length < 360 && tries < 25000) {
       tries++;
       const c = Math.floor(rand() * cols);
       const r = Math.floor(rand() * rows);
       const nat = nationGrid[r * cols + c];
       if (!nat) continue;
       const wx = c * STEP + STEP / 2, wy = r * STEP + STEP / 2;
-      if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 46)) continue;
+      if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 44)) continue;
       seeds.push({ x: wx, y: wy, nation: nat, isCapital: false });
     }
 
@@ -308,7 +404,7 @@
       id,
       owner: s.nation,
       isCapital: s.isCapital,
-      infantry: s.isCapital ? 5000 : 0, // Start: nur 5k Männer in Hauptstädten, sonst 0!
+      infantry: s.isCapital ? 5000 : 0, // Start: nur 5k Männer in Hauptstädten!
       tanks: 0,
       cityLevel: s.isCapital ? 2 : 1,
       defLevel: s.isCapital ? 1 : 0,
@@ -355,7 +451,7 @@
       nationState[n.id] = { money: 500, manpower: 20000, provokedBy: new Set() };
     });
 
-    document.getElementById('loadStatus').textContent = `1:1 Europakarte geladen (${provinces.length} sichtbare Provinzen). Wähle deine Nation:`;
+    document.getElementById('loadStatus').textContent = `1:1 Europakarte geladen (${provinces.length} Provinzen inkl. Frankreich & Norwegen). Wähle deine Nation:`;
     const startBtn = document.getElementById('startBtn');
     startBtn.disabled = false;
     startBtn.textContent = 'Spiel starten';
@@ -384,8 +480,8 @@
       const cap = provinces.find(p => p.owner === playerNation && p.isCapital);
       if (cap) {
         cam.scale = 1.15;
-        cam.x = canvas.width / 2 - cap.cx * cam.scale;
-        cam.y = canvas.height / 2 - cap.cy * cam.scale;
+        cam.x = (canvas.width / dpr) / 2 - cap.cx * cam.scale;
+        cam.y = (canvas.height / dpr) / 2 - cap.cy * cam.scale;
       }
     };
   }
@@ -399,7 +495,7 @@
     from.infantry -= sendInf;
     from.tanks -= sendTanks;
 
-    // Gegnerische Provinz mit Verteidigern -> SOFORTIGER Frontlinien-Kampf (keine Reisezeit!)
+    // Besetzte Feindprovinz -> SOFORTIGER Frontlinien-Kampf ohne Reisezeit
     if (to.owner !== playerNation && (to.infantry > 0 || to.tanks > 0)) {
       nationState[to.owner].provokedBy.add(playerNation);
       let existing = combats.find(c => c.fromId === from.id && c.toId === to.id && c.attOwner === playerNation);
@@ -425,7 +521,7 @@
     if (!started || gameSpeed === 0) return;
     const sdt = dt * gameSpeed;
 
-    // Zeitbasierte Ausbildungs-Warteschlange (kein sofortiges Spawnen!)
+    // Zeitbasierte Ausbildungs-Warteschlange
     provinces.forEach(p => {
       if (p.queue.length > 0) {
         const item = p.queue[0];
@@ -487,7 +583,7 @@
       }
     }
 
-    // Langsamer Frontlinien-Kampf inkl. Provinz-Defense-Level (+25% je Level)
+    // Langsamer Frontlinien-Kampf inkl. Defense-Bonus
     for (let i = combats.length - 1; i >= 0; i--) {
       const c = combats[i];
       const def = provinces[c.toId];
@@ -524,7 +620,7 @@
       }
     }
 
-    // Passive Verteidigungs-KI: baut Städte/Defense aus & rekrutiert NUR über Warteschlange wenn provoziert (kein passives Spammen!)
+    // Passive Verteidigungs-KI
     aiTimer += sdt;
     if (aiTimer >= 4.0) {
       aiTimer -= 4.0;
@@ -534,19 +630,12 @@
         const own = provinces.filter(p => p.owner === n.id);
         if (!own.length) return;
 
-        // Friedliche KI investiert in Wirtschaft & Defense
         if (st.money >= 220) {
           const target = own[Math.floor(Math.random() * own.length)];
-          if (target.cityLevel < 3) {
-            target.cityLevel += 1;
-            st.money -= 120;
-          } else if (target.defLevel < 3) {
-            target.defLevel += 1;
-            st.money -= 100;
-          }
+          if (target.cityLevel < 3) { target.cityLevel += 1; st.money -= 120; }
+          else if (target.defLevel < 3) { target.defLevel += 1; st.money -= 100; }
         }
 
-        // Nur wenn das Land angegriffen wurde, bildet es Truppen über Zeit aus und schlägt zurück
         if (st.provokedBy.size > 0) {
           if (st.money >= 180 && st.manpower >= 10000) {
             const target = own[Math.floor(Math.random() * own.length)];
@@ -617,22 +706,23 @@
   }
 
   function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#071224';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.save();
+    ctx.scale(dpr, dpr);
     ctx.translate(cam.x, cam.y);
     ctx.scale(cam.scale, cam.scale);
 
     const nationColor = {};
     NATIONS.forEach(n => { nationColor[n.id] = n.color; });
 
-    const STEP = window._STEP || 8;
+    const STEP = window._STEP || 7;
     const grid = window._provGrid;
     const cols = window._cols;
     const rows = window._rows;
 
-    // 1. Provinzen & klare Provinzgrenzen zeichnen (ohne schwarze Balken!)
     if (grid) {
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -642,35 +732,27 @@
           const px = c * STEP, py = r * STEP;
 
           ctx.fillStyle = nationColor[p.owner] || '#475569';
-          ctx.fillRect(px, py, STEP + 0.5, STEP + 0.5);
+          ctx.fillRect(px, py, STEP + 0.4, STEP + 0.4);
 
-          // Klare Provinzgrenzen (heller/abgestimmter Kontrast statt hässlicher schwarzer Linien)
           const rightId = c + 1 < cols ? grid[r * cols + (c + 1)] : -1;
           const downId = r + 1 < rows ? grid[(r + 1) * cols + c] : -1;
           const leftId = c - 1 >= 0 ? grid[r * cols + (c - 1)] : -1;
           const upId = r - 1 >= 0 ? grid[(r - 1) * cols + c] : -1;
 
           if (rightId !== id) {
-            ctx.fillStyle = rightId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[rightId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.38)');
-            ctx.fillRect(px + STEP - 1.2, py, 1.2, STEP);
+            ctx.fillStyle = rightId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[rightId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.36)');
+            ctx.fillRect(px + STEP - 1.1, py, 1.1, STEP);
           }
           if (downId !== id) {
-            ctx.fillStyle = downId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[downId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.38)');
-            ctx.fillRect(px, py + STEP - 1.2, STEP, 1.2);
+            ctx.fillStyle = downId < 0 ? 'rgba(148, 197, 255, 0.35)' : (provinces[downId].owner !== p.owner ? 'rgba(255, 255, 255, 0.55)' : 'rgba(15, 23, 42, 0.36)');
+            ctx.fillRect(px, py + STEP - 1.1, STEP, 1.1);
           }
-          if (leftId < 0) {
-            ctx.fillStyle = 'rgba(148, 197, 255, 0.35)';
-            ctx.fillRect(px, py, 1.2, STEP);
-          }
-          if (upId < 0) {
-            ctx.fillStyle = 'rgba(148, 197, 255, 0.35)';
-            ctx.fillRect(px, py, STEP, 1.2);
-          }
+          if (leftId < 0) { ctx.fillStyle = 'rgba(148, 197, 255, 0.35)'; ctx.fillRect(px, py, 1.1, STEP); }
+          if (upId < 0) { ctx.fillStyle = 'rgba(148, 197, 255, 0.35)'; ctx.fillRect(px, py, STEP, 1.1); }
         }
       }
     }
 
-    // 2. Auswahl & erreichbare Nachbarprovinzen hervorheben
     if (selectedProv) {
       ctx.fillStyle = 'rgba(255,255,255,0.28)';
       for (const [c, r] of selectedProv.cells) ctx.fillRect(c * STEP, r * STEP, STEP, STEP);
@@ -684,7 +766,6 @@
       }
     }
 
-    // 3. Hauptstadt-Sterne, Stadt/Defense-Icons, Ausbildungsbalken & Truppen
     provinces.forEach(p => {
       if (p.isCapital) {
         ctx.fillStyle = '#fde047';
@@ -692,11 +773,10 @@
         ctx.textAlign = 'center';
         ctx.fillText('★', p.cx, p.cy - 16);
       } else if (p.cityLevel > 1 || p.defLevel > 0) {
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillStyle = 'rgba(255,255,255,0.78)';
         ctx.font = '9px sans-serif';
         ctx.textAlign = 'center';
-        const tag = `${p.cityLevel > 1 ? '🏙️' + p.cityLevel : ''}${p.defLevel > 0 ? '🛡️' + p.defLevel : ''}`;
-        ctx.fillText(tag, p.cx, p.cy - 14);
+        ctx.fillText(`${p.cityLevel > 1 ? '🏙️' + p.cityLevel : ''}${p.defLevel > 0 ? '🛡️' + p.defLevel : ''}`, p.cx, p.cy - 14);
       }
 
       if (p.queue.length > 0) {
@@ -725,7 +805,6 @@
       }
     });
 
-    // 4. Märsche & Frontlinien-Gefechte
     marches.forEach(m => {
       const a = provinces[m.fromId], b = provinces[m.toId];
       const cx = a.cx + (b.cx - a.cx) * m.progress;
@@ -765,7 +844,11 @@
 
   function updateBottomPanel() {
     const panel = document.getElementById('hud-bottom');
-    if (!selectedProv) { panel.style.display = 'none'; return; }
+    if (!selectedProv) {
+      panel.style.display = 'none';
+      document.getElementById('armyModal').style.display = 'none';
+      return;
+    }
     panel.style.display = 'flex';
     const nat = NATIONS.find(n => n.id === selectedProv.owner);
     document.getElementById('selTitle').textContent = `${nat.name} ${selectedProv.isCapital ? '★ Hauptstadt' : 'Provinz'}`;
@@ -789,10 +872,10 @@
       const cityCost = 120 * selectedProv.cityLevel;
       const defCost = 100 * (selectedProv.defLevel + 1);
 
-      document.getElementById('buyInf1').disabled = st.money < 20 || st.manpower < 1000;
-      document.getElementById('buyInf10').disabled = st.money < 180 || st.manpower < 10000;
-      document.getElementById('buyTank10').disabled = st.money < 250 || st.manpower < 500;
-      document.getElementById('buyTank50').disabled = st.money < 1100 || st.manpower < 2500;
+      document.getElementById('mBuyInf1').disabled = st.money < 20 || st.manpower < 1000;
+      document.getElementById('mBuyInf10').disabled = st.money < 180 || st.manpower < 10000;
+      document.getElementById('mBuyTank10').disabled = st.money < 250 || st.manpower < 500;
+      document.getElementById('mBuyTank50').disabled = st.money < 1100 || st.manpower < 2500;
 
       const cityBtn = document.getElementById('upgCity');
       cityBtn.textContent = selectedProv.cityLevel >= 5 ? '🏙️ Stadt Max' : `🏙️ Stadt +1 (${cityCost}💰)`;
@@ -804,6 +887,16 @@
     }
   }
 
+  // Armee-Ausbildungs-Menü öffnen/schließen
+  const armyModal = document.getElementById('armyModal');
+  document.getElementById('openArmyMenuBtn').onclick = () => {
+    if (!selectedProv || selectedProv.owner !== playerNation) return;
+    updateBottomPanel();
+    armyModal.style.display = 'flex';
+  };
+  document.getElementById('closeArmyMenuBtn').onclick = () => { armyModal.style.display = 'none'; };
+  armyModal.addEventListener('pointerdown', e => { if (e.target === armyModal) armyModal.style.display = 'none'; });
+
   function queueUnit(costMoney, costMp, inf, tanks, duration) {
     if (!selectedProv || selectedProv.owner !== playerNation) return;
     const st = nationState[playerNation];
@@ -812,11 +905,12 @@
     st.manpower -= costMp;
     selectedProv.queue.push({ inf, tanks, remaining: duration, total: duration });
     updateBottomPanel();
+    armyModal.style.display = 'none';
   }
-  document.getElementById('buyInf1').onclick = () => queueUnit(20, 1000, 1000, 0, 4);
-  document.getElementById('buyInf10').onclick = () => queueUnit(180, 10000, 10000, 0, 10);
-  document.getElementById('buyTank10').onclick = () => queueUnit(250, 500, 0, 10, 12);
-  document.getElementById('buyTank50').onclick = () => queueUnit(1100, 2500, 0, 50, 22);
+  document.getElementById('mBuyInf1').onclick = () => queueUnit(20, 1000, 1000, 0, 4);
+  document.getElementById('mBuyInf10').onclick = () => queueUnit(180, 10000, 10000, 0, 10);
+  document.getElementById('mBuyTank10').onclick = () => queueUnit(250, 500, 0, 10, 12);
+  document.getElementById('mBuyTank50').onclick = () => queueUnit(1100, 2500, 0, 50, 22);
 
   document.getElementById('upgCity').onclick = () => {
     if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.cityLevel >= 5) return;
@@ -871,7 +965,7 @@
   function handleTap(clientX, clientY) {
     const wx = (clientX - cam.x) / cam.scale;
     const wy = (clientY - cam.y) / cam.scale;
-    const STEP = window._STEP || 8;
+    const STEP = window._STEP || 7;
     const c = Math.floor(wx / STEP), r = Math.floor(wy / STEP);
     let clicked = null;
     if (window._provGrid && c >= 0 && c < window._cols && r >= 0 && r < window._rows) {
@@ -912,7 +1006,7 @@
       if (lastPinchDist > 0) {
         const factor = dist / lastPinchDist;
         const midX = (p1.x + p2.x) / 2, midY = (p1.y + p2.y) / 2;
-        const newScale = Math.min(3.2, Math.max(0.35, cam.scale * factor));
+        const newScale = Math.min(3.5, Math.max(0.35, cam.scale * factor));
         cam.x = midX - (midX - cam.x) * (newScale / cam.scale);
         cam.y = midY - (midY - cam.y) * (newScale / cam.scale);
         cam.scale = newScale;
@@ -930,13 +1024,17 @@
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    const newScale = Math.min(3.2, Math.max(0.35, cam.scale * factor));
+    const newScale = Math.min(3.5, Math.max(0.35, cam.scale * factor));
     cam.x = e.clientX - (e.clientX - cam.x) * (newScale / cam.scale);
     cam.y = e.clientY - (e.clientY - cam.y) * (newScale / cam.scale);
     cam.scale = newScale;
   }, { passive: false });
 
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+  }
   window.addEventListener('resize', resize);
 
   resize();
