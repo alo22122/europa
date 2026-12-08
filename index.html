@@ -20,7 +20,7 @@
   }
   .menu-card {
     background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 18px;
-    width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto;
+    width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
     box-shadow: 0 24px 60px rgba(0,0,0,0.85);
   }
   .menu-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -42,7 +42,7 @@
   }
   .diff-btn.selected { border-color: #38bdf8; background: #1e3a5f; color: #fff; }
   .country-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-height: 195px; overflow-y: auto; margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-height: 200px; overflow-y: auto; margin-bottom: 14px;
   }
   .country-btn {
     display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 9px;
@@ -70,7 +70,7 @@
   }
   .pill {
     pointer-events: auto; background: rgba(15, 23, 42, 0.94); border: 1px solid #334155;
-    padding: 7px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
+    padding: 7px 12px; border-radius: 10px; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700;
     box-shadow: 0 4px 16px rgba(0,0,0,0.45); flex-wrap: wrap;
   }
   .btn-sm {
@@ -80,9 +80,9 @@
   .btn-res { background: #0d9488; color: #fff; }
   .btn-dip { background: #9333ea; color: #fff; }
 
-  /* Live-Benachrichtigungen */
+  /* Benachrichtigungs-Feed */
   #notifFeed {
-    position: fixed; top: 58px; right: 10px; width: 315px; max-width: calc(100vw - 20px);
+    position: fixed; top: 62px; right: 10px; width: 315px; max-width: calc(100vw - 20px);
     display: flex; flex-direction: column; gap: 6px; pointer-events: none; z-index: 45;
   }
   .notif-item {
@@ -164,7 +164,7 @@
   }
   .confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* Verzweigter Research Tree */
+  /* Research Tree */
   .res-slot-banner {
     background: #1e293b; border: 1px solid #0d9488; border-radius: 10px; padding: 10px 12px;
     margin-bottom: 14px; font-size: 13px; font-weight: 700; color: #5eead4;
@@ -210,7 +210,7 @@
 <div id="mainMenu">
   <div class="menu-card">
     <h1 style="font-size:22px; color:#38bdf8; margin-bottom:4px;">Control Europe Web</h1>
-    <p id="geoStatus" style="font-size:12px; color:#94a3b8; margin-bottom:12px;">Lade echte 1:1 Welt- &amp; Kontinentkarten (Natural Earth GeoJSON)...</p>
+    <p id="geoStatus" style="font-size:12px; color:#94a3b8; margin-bottom:12px;">Lade 1:1 Welt- &amp; Kontinentkarten (Natural Earth GeoJSON)...</p>
 
     <div class="menu-tabs">
       <button class="menu-tab active" id="tabCreate">🗺️ Spiel erstellen / Singleplayer</button>
@@ -221,12 +221,12 @@
     <div id="panelCreate">
       <div class="section-lbl">1. Karte / Kontinent / Fiktive Welt wählen:</div>
       <select id="mapSelect">
-        <option value="europe_modern">🌍 Europa (Moderne Staaten – 1:1 GeoJSON)</option>
-        <option value="world_all">🌐 Ganze Welt (Alle Kontinente – 1:1 GeoJSON)</option>
-        <option value="americas">🌎 Nord- &amp; Südamerika (1:1 GeoJSON)</option>
-        <option value="asia_pacific">🌏 Asien &amp; Pazifik (1:1 GeoJSON)</option>
-        <option value="valyria_isles">🐉 Fiktiv: Valyria &amp; die Zersplitterten Reiche</option>
-        <option value="maelstrom_ring">🌀 Fiktiv: Der Mahlstrom (Ring-Kontinente &amp; Zitadelle)</option>
+        <option value="europe_modern">🌍 1:1 Europa (25 Länder)</option>
+        <option value="world_all">🌎 1:1 Ganze Welt (Alle Kontinente)</option>
+        <option value="americas">🗽 1:1 Nord- &amp; Südamerika</option>
+        <option value="asia_pacific">🐉 1:1 Asien &amp; Pazifik</option>
+        <option value="valyria_isles">🔥 Fiktiv: Valyria &amp; Die Dracheninseln</option>
+        <option value="maelstrom_ring">🌀 Fiktiv: Der Mahlstrom (Ring-Kontinente)</option>
       </select>
 
       <div class="section-lbl">2. KI-Schwierigkeitsgrad:</div>
@@ -237,10 +237,10 @@
         <button class="diff-btn" data-diff="impossible">Unmöglich</button>
       </div>
 
-      <div class="section-lbl">3. Nation auswählen (<span id="nationCountLabel">0</span>):</div>
+      <div class="section-lbl">3. Nation auswählen (<span id="nationCountLabel">25</span>):</div>
       <div class="country-grid" id="countryList"></div>
 
-      <div class="section-lbl">4. Raum-Code (für Multiplayer-Einladung):</div>
+      <div class="section-lbl">4. Raum-Name (für Multiplayer-Einladung):</div>
       <input type="text" class="text-in" id="lobbyNameInput" value="EU-2026" maxlength="16" style="margin-bottom:10px;">
 
       <button class="start-btn" id="startBtn" disabled>Karte wird geladen...</button>
@@ -268,6 +268,7 @@
     <span style="color:#fbbf24;">💰 <span id="moneyVal">350</span> <small style="color:#94a3b8;" id="incomeVal">(+0/s)</small></span>
     <span style="color:#4ade80;">👥 <span id="mpVal">6k</span> <small style="color:#94a3b8;" id="mpIncVal">(+0/s)</small></span>
     <span style="color:#c084fc;">🏛️ <span id="ppVal">60</span> <small style="color:#94a3b8;">(+2/s)</small></span>
+    <span id="effBadge" title="Kompakt-Bonus für kleine Länder / Bürokratie-Malus für riesige Reiche" style="color:#4ade80;">⚖️ 100%</span>
     <span style="color:#38bdf8;">🏳️ <span id="provCount">0</span></span>
     <button class="btn-sm btn-dip" id="openDipBtn">🏛️ Diplomatie</button>
     <button class="btn-sm btn-res" id="openResearchBtn">🌳 Research <span id="topResTimer">(0/2)</span></button>
@@ -289,7 +290,7 @@
       <strong id="selTitle" style="font-size:15px;">Provinz</strong>
       <span id="selStats" style="font-size:12px; color:#cbd5e1; margin-left:8px;"></span>
       <div class="queue-bar" id="queueStatus"></div>
-      <div class="hint-bar" id="hintBar">Tippe Zielprovinz für kürzesten Weg | Nutze 🛑 Stopp um laufende Märsche anzuhalten.</div>
+      <div class="hint-bar" id="hintBar">Tippe Zielprovinz für kürzesten Weg | Kleine Länder erhalten Kompakt-Bonus, große Reiche zahlen Bürokratie &amp; Sold.</div>
     </div>
     <div class="split-group">
       <button class="split-btn active" data-pct="1">100%</button>
@@ -476,13 +477,10 @@
 
   const SCENARIOS = {
     europe_modern: {
-      title: 'Europa (1:1 GeoJSON)',
+      title: '1:1 Europa (25 Länder)',
       isGeo: true,
       bounds: { lonMin: -12, lonMax: 50, latMin: 34, latMax: 71 },
-      isoAlias: {
-        'EST': 'BALT', 'LVA': 'BALT', 'LTU': 'BALT',
-        'SVK': 'CZE', 'SVN': 'HRV', 'BIH': 'SRB', 'MNE': 'SRB', 'MKD': 'GRC', 'ALB': 'GRC', 'MDA': 'ROU', 'LUX': 'BEL'
-      },
+      isoAlias: { 'EST': 'BALT', 'LVA': 'BALT', 'LTU': 'BALT', 'SVK': 'CZE', 'SVN': 'HRV', 'BIH': 'SRB', 'MNE': 'SRB', 'MKD': 'GRC', 'ALB': 'GRC', 'MDA': 'ROU', 'LUX': 'BEL' },
       nations: [
         { id: 'DEU', name: 'Deutschland', color: '#475569', lon: 13.4, lat: 52.5 },
         { id: 'FRA', name: 'Frankreich', color: '#2563eb', lon: 2.35, lat: 48.85 },
@@ -508,109 +506,98 @@
         { id: 'NLD', name: 'Niederlande', color: '#fb923c', lon: 4.9, lat: 52.37 },
         { id: 'BEL', name: 'Belgien', color: '#facc15', lon: 4.35, lat: 50.85 },
         { id: 'CHE', name: 'Schweiz', color: '#ef4444', lon: 7.45, lat: 46.95 },
-        { id: 'BGR', name: 'Bulgarien', color: '#059669', lon: 23.32, lat: 42.7 },
-        { id: 'SRB', name: 'Serbien', color: '#6366f1', lon: 20.45, lat: 44.8 },
-        { id: 'HRV', name: 'Kroatien', color: '#0ea5e9', lon: 15.98, lat: 45.8 },
         { id: 'BALT', name: 'Baltikum', color: '#8b5cf6', lon: 24.1, lat: 56.95 }
       ]
     },
     world_all: {
-      title: 'Ganze Welt (1:1 GeoJSON)',
+      title: '1:1 Ganze Welt (Alle Kontinente)',
       isGeo: true,
       bounds: { lonMin: -168, lonMax: 175, latMin: -54, latMax: 72 },
-      isoAlias: {
-        'CAN': 'USA', 'MEX': 'USA',
-        'ARG': 'BRA', 'CHL': 'BRA', 'PER': 'BRA', 'COL': 'BRA', 'VEN': 'BRA', 'BOL': 'BRA',
-        'FRA': 'EU_W', 'DEU': 'EU_W', 'GBR': 'EU_W', 'ESP': 'EU_W', 'ITA': 'EU_W', 'POL': 'EU_W', 'UKR': 'EU_W', 'SWE': 'EU_W', 'NOR': 'EU_W',
-        'DZA': 'AFR_N', 'MAR': 'AFR_N', 'TUN': 'AFR_N', 'LBY': 'AFR_N', 'EGY': 'AFR_N',
-        'NGA': 'AFR_S', 'COD': 'AFR_S', 'ZAF': 'AFR_S', 'ETH': 'AFR_S', 'TZA': 'AFR_S', 'KEN': 'AFR_S', 'AGO': 'AFR_S', 'NAM': 'AFR_S',
-        'SAU': 'MIDEAST', 'IRN': 'MIDEAST', 'IRQ': 'MIDEAST', 'TUR': 'MIDEAST', 'SYR': 'MIDEAST',
-        'KAZ': 'RUS', 'MNG': 'CHN', 'PAK': 'IND', 'BGD': 'IND', 'MMR': 'IND',
-        'THA': 'SEA_AS', 'VNM': 'SEA_AS', 'IDN': 'SEA_AS', 'MYS': 'SEA_AS', 'PHL': 'SEA_AS',
-        'KOR': 'JPN', 'PRK': 'JPN', 'NZL': 'AUS'
-      },
+      isoAlias: {},
       nations: [
-        { id: 'USA', name: 'Nordamerika-Union', color: '#2563eb', lon: -98.0, lat: 39.5 },
-        { id: 'BRA', name: 'Südamerika-Pakt', color: '#16a34a', lon: -55.0, lat: -14.0 },
-        { id: 'EU_W', name: 'Europäische Föderation', color: '#475569', lon: 10.0, lat: 50.0 },
-        { id: 'RUS', name: 'Eurasien / Russland', color: '#15803d', lon: 65.0, lat: 58.0 },
-        { id: 'AFR_N', name: 'Nordafrika & Sahara', color: '#eab308', lon: 15.0, lat: 26.0 },
-        { id: 'AFR_S', name: 'Zentral- & Südafrika', color: '#f97316', lon: 24.0, lat: -12.0 },
-        { id: 'MIDEAST', name: 'Naher Osten', color: '#b91c1c', lon: 44.0, lat: 28.0 },
-        { id: 'IND', name: 'Indischer Subkontinent', color: '#0d9488', lon: 78.0, lat: 22.0 },
-        { id: 'CHN', name: 'Ostasien / China', color: '#dc2626', lon: 105.0, lat: 35.0 },
-        { id: 'JPN', name: 'Japan & Korea', color: '#e11d48', lon: 138.0, lat: 36.0 },
-        { id: 'SEA_AS', name: 'Südostasien & Inseln', color: '#7c3aed', lon: 112.0, lat: -2.0 },
-        { id: 'AUS', name: 'Australien & Ozeanien', color: '#0284c7', lon: 134.0, lat: -25.0 }
+        { id: 'USA', name: 'USA', color: '#2563eb', lon: -77.0, lat: 38.9 },
+        { id: 'CAN', name: 'Kanada', color: '#dc2626', lon: -75.7, lat: 45.4 },
+        { id: 'MEX', name: 'Mexiko', color: '#16a34a', lon: -99.1, lat: 19.4 },
+        { id: 'BRA', name: 'Brasilien', color: '#eab308', lon: -47.9, lat: -15.8 },
+        { id: 'ARG', name: 'Argentinien', color: '#38bdf8', lon: -58.4, lat: -34.6 },
+        { id: 'GBR', name: 'Großbritannien', color: '#e11d48', lon: -0.12, lat: 51.5 },
+        { id: 'FRA', name: 'Frankreich', color: '#3b82f6', lon: 2.35, lat: 48.85 },
+        { id: 'DEU', name: 'Deutschland', color: '#475569', lon: 13.4, lat: 52.5 },
+        { id: 'RUS', name: 'Russland', color: '#15803d', lon: 37.6, lat: 55.75 },
+        { id: 'TUR', name: 'Türkei', color: '#b91c1c', lon: 32.85, lat: 39.9 },
+        { id: 'EGY', name: 'Ägypten', color: '#f59e0b', lon: 31.2, lat: 30.0 },
+        { id: 'NGA', name: 'Nigeria', color: '#10b981', lon: 7.5, lat: 9.0 },
+        { id: 'ZAF', name: 'Südafrika', color: '#8b5cf6', lon: 28.0, lat: -25.7 },
+        { id: 'SAU', name: 'Saudi-Arabien', color: '#059669', lon: 46.7, lat: 24.7 },
+        { id: 'IND', name: 'Indien', color: '#f97316', lon: 77.2, lat: 28.6 },
+        { id: 'CHN', name: 'China', color: '#ef4444', lon: 116.4, lat: 39.9 },
+        { id: 'JPN', name: 'Japan', color: '#f43f5e', lon: 139.7, lat: 35.7 },
+        { id: 'AUS', name: 'Australien', color: '#0284c7', lon: 149.1, lat: -35.3 }
       ]
     },
     americas: {
-      title: 'Nord- & Südamerika (1:1 GeoJSON)',
+      title: '1:1 Nord- & Südamerika',
       isGeo: true,
-      bounds: { lonMin: -140, lonMax: -32, latMin: -55, latMax: 68 },
-      isoAlias: {
-        'GTM': 'MEX', 'HND': 'MEX', 'NIC': 'MEX', 'CRI': 'MEX', 'PAN': 'MEX', 'CUB': 'MEX',
-        'ECU': 'COL', 'VEN': 'COL', 'BOL': 'PER', 'PRY': 'ARG', 'URY': 'ARG', 'CHL': 'ARG'
-      },
+      bounds: { lonMin: -165, lonMax: -32, latMin: -55, latMax: 72 },
+      isoAlias: {},
       nations: [
-        { id: 'CAN', name: 'Kanada', color: '#dc2626', lon: -102.0, lat: 55.0 },
-        { id: 'USA', name: 'USA', color: '#2563eb', lon: -96.0, lat: 39.0 },
-        { id: 'MEX', name: 'Mexiko & Mittelamerika', color: '#16a34a', lon: -102.0, lat: 23.0 },
-        { id: 'COL', name: 'Großkolumbien', color: '#eab308', lon: -72.0, lat: 5.0 },
-        { id: 'PER', name: 'Anden-Föderation', color: '#f97316', lon: -74.0, lat: -11.0 },
-        { id: 'BRA', name: 'Brasilien', color: '#15803d', lon: -52.0, lat: -12.0 },
-        { id: 'ARG', name: 'Argentinien & Chile', color: '#0284c7', lon: -65.0, lat: -35.0 }
+        { id: 'USA', name: 'USA', color: '#2563eb', lon: -77.0, lat: 38.9 },
+        { id: 'CAN', name: 'Kanada', color: '#dc2626', lon: -75.7, lat: 45.4 },
+        { id: 'MEX', name: 'Mexiko', color: '#16a34a', lon: -99.1, lat: 19.4 },
+        { id: 'COL', name: 'Kolumbien', color: '#eab308', lon: -74.1, lat: 4.7 },
+        { id: 'VEN', name: 'Venezuela', color: '#e11d48', lon: -66.9, lat: 10.5 },
+        { id: 'PER', name: 'Peru', color: '#f97316', lon: -77.0, lat: -12.0 },
+        { id: 'BRA', name: 'Brasilien', color: '#22c55e', lon: -47.9, lat: -15.8 },
+        { id: 'CHL', name: 'Chile', color: '#0284c7', lon: -70.6, lat: -33.4 },
+        { id: 'ARG', name: 'Argentinien', color: '#38bdf8', lon: -58.4, lat: -34.6 },
+        { id: 'CUB', name: 'Kuba', color: '#9333ea', lon: -82.3, lat: 23.1 }
       ]
     },
     asia_pacific: {
-      title: 'Asien & Pazifik (1:1 GeoJSON)',
+      title: '1:1 Asien & Pazifik',
       isGeo: true,
-      bounds: { lonMin: 42, lonMax: 158, latMin: -42, latMax: 62 },
-      isoAlias: {
-        'IRQ': 'IRN', 'SAU': 'IRN', 'ARE': 'IRN', 'AFG': 'PAK', 'UZB': 'KAZ', 'TKM': 'KAZ',
-        'BGD': 'IND', 'NPL': 'IND', 'MMR': 'THA', 'LAO': 'THA', 'KHM': 'VNM', 'MYS': 'IDN', 'PHL': 'IDN', 'PRK': 'KOR'
-      },
+      bounds: { lonMin: 42, lonMax: 165, latMin: -42, latMax: 62 },
+      isoAlias: {},
       nations: [
-        { id: 'IRN', name: 'Persien & Golf', color: '#b91c1c', lon: 53.0, lat: 32.0 },
-        { id: 'KAZ', name: 'Zentralasien', color: '#06b6d4', lon: 67.0, lat: 47.0 },
-        { id: 'PAK', name: 'Pakistan', color: '#059669', lon: 69.0, lat: 30.0 },
-        { id: 'IND', name: 'Indien', color: '#f97316', lon: 79.0, lat: 22.0 },
-        { id: 'CHN', name: 'China', color: '#dc2626', lon: 104.0, lat: 35.0 },
-        { id: 'MNG', name: 'Mongolei', color: '#7c3aed', lon: 103.0, lat: 47.0 },
-        { id: 'THA', name: 'Siam & Indochina', color: '#eab308', lon: 101.0, lat: 15.0 },
-        { id: 'VNM', name: 'Vietnam', color: '#e11d48', lon: 107.0, lat: 16.0 },
-        { id: 'IDN', name: 'Indonesien & Inseln', color: '#16a34a', lon: 114.0, lat: -2.0 },
-        { id: 'KOR', name: 'Korea', color: '#38bdf8', lon: 127.5, lat: 36.5 },
-        { id: 'JPN', name: 'Japan', color: '#475569', lon: 138.0, lat: 36.0 },
-        { id: 'AUS', name: 'Australien', color: '#0284c7', lon: 134.0, lat: -25.0 }
+        { id: 'CHN', name: 'China', color: '#dc2626', lon: 116.4, lat: 39.9 },
+        { id: 'IND', name: 'Indien', color: '#f97316', lon: 77.2, lat: 28.6 },
+        { id: 'JPN', name: 'Japan', color: '#f43f5e', lon: 139.7, lat: 35.7 },
+        { id: 'KOR', name: 'Südkorea', color: '#2563eb', lon: 127.0, lat: 37.5 },
+        { id: 'RUS', name: 'Russland (Sibirien)', color: '#15803d', lon: 82.9, lat: 55.0 },
+        { id: 'KAZ', name: 'Kasachstan', color: '#06b6d4', lon: 71.4, lat: 51.1 },
+        { id: 'IRN', name: 'Iran', color: '#16a34a', lon: 51.4, lat: 35.7 },
+        { id: 'SAU', name: 'Saudi-Arabien', color: '#059669', lon: 46.7, lat: 24.7 },
+        { id: 'THA', name: 'Thailand', color: '#9333ea', lon: 100.5, lat: 13.7 },
+        { id: 'VNM', name: 'Vietnam', color: '#eab308', lon: 105.8, lat: 21.0 },
+        { id: 'IDN', name: 'Indonesien', color: '#e11d48', lon: 106.8, lat: -6.2 },
+        { id: 'AUS', name: 'Australien', color: '#0284c7', lon: 149.1, lat: -35.3 }
       ]
     },
     valyria_isles: {
-      title: 'Fiktiv: Valyria & die Zersplitterten Reiche',
+      title: 'Fiktiv: Valyria & Dracheninseln',
       isGeo: false,
       nations: [
-        { id: 'VAL', name: 'Valyrisches Imperium (Zentralinsel)', color: '#dc2626', x: 0.48, y: 0.50 },
-        { id: 'NORD', name: 'Eisenlande des Nordens', color: '#475569', x: 0.34, y: 0.22 },
-        { id: 'WEST', name: 'Königreich Westwacht', color: '#2563eb', x: 0.20, y: 0.48 },
-        { id: 'SOL', name: 'Sonnenküste Solis', color: '#eab308', x: 0.28, y: 0.76 },
-        { id: 'SYL', name: 'Smaragd-Waldreich', color: '#16a34a', x: 0.68, y: 0.26 },
-        { id: 'DRA', name: 'Drachenkamm-Klan', color: '#7c3aed', x: 0.78, y: 0.52 },
-        { id: 'KORS', name: 'Korsaren-Archipel', color: '#ea580c', x: 0.68, y: 0.78 },
-        { id: 'FROST', name: 'Frostgipfel-Bund', color: '#06b6d4', x: 0.52, y: 0.16 }
+        { id: 'VAL', name: 'Valyrisches Imperium', color: '#dc2626', x: 0.48, y: 0.52 },
+        { id: 'NORV', name: 'Nordwacht-Klans', color: '#0284c7', x: 0.44, y: 0.22 },
+        { id: 'SOL', name: 'Goldküste Solis', color: '#eab308', x: 0.24, y: 0.46 },
+        { id: 'SYL', name: 'Smaragd-Waldbund', color: '#16a34a', x: 0.68, y: 0.36 },
+        { id: 'DRA', name: 'Drachenstein-Flotte', color: '#9333ea', x: 0.78, y: 0.64 },
+        { id: 'KRY', name: 'Eisinsel Kryos', color: '#06b6d4', x: 0.22, y: 0.22 },
+        { id: 'ASH', name: 'Aschelande Ignis', color: '#ea580c', x: 0.56, y: 0.78 },
+        { id: 'COR', name: 'Korsaren-Atoll', color: '#e11d48', x: 0.26, y: 0.76 }
       ]
     },
     maelstrom_ring: {
-      title: 'Fiktiv: Der Mahlstrom (Ring-Kontinente & Zitadelle)',
+      title: 'Fiktiv: Der Mahlstrom (Ring-Arena)',
       isGeo: false,
       nations: [
-        { id: 'ZIT', name: 'Zitadelle des Mahlstroms (Zentrum)', color: '#e11d48', x: 0.50, y: 0.50 },
-        { id: 'R1', name: 'Nord-Bastion', color: '#2563eb', x: 0.50, y: 0.18 },
-        { id: 'R2', name: 'Nordost-Flotte', color: '#06b6d4', x: 0.74, y: 0.28 },
-        { id: 'R3', name: 'Ost-Imperium', color: '#eab308', x: 0.80, y: 0.56 },
-        { id: 'R4', name: 'Südost-Dominion', color: '#16a34a', x: 0.66, y: 0.80 },
-        { id: 'R5', name: 'Südwest-Allianz', color: '#9333ea', x: 0.34, y: 0.80 },
-        { id: 'R6', name: 'West-Legion', color: '#f97316', x: 0.20, y: 0.56 },
-        { id: 'R7', name: 'Nordwest-Garde', color: '#475569', x: 0.26, y: 0.28 }
+        { id: 'R1', name: 'Nord-Zitadelle', color: '#2563eb', x: 0.50, y: 0.18 },
+        { id: 'R2', name: 'Ost-Bastion', color: '#dc2626', x: 0.76, y: 0.36 },
+        { id: 'R3', name: 'Südost-Allianz', color: '#eab308', x: 0.72, y: 0.72 },
+        { id: 'R4', name: 'Süd-Pakt', color: '#16a34a', x: 0.42, y: 0.80 },
+        { id: 'R5', name: 'West-Republik', color: '#9333ea', x: 0.22, y: 0.56 },
+        { id: 'R6', name: 'Nordwest-Flotte', color: '#06b6d4', x: 0.26, y: 0.26 },
+        { id: 'R7', name: 'Insel des Kerns', color: '#f97316', x: 0.50, y: 0.50 }
       ]
     }
   };
@@ -618,7 +605,6 @@
   let currentMapType = 'europe_modern';
   let activeNations = SCENARIOS[currentMapType].nations;
   let currentRoomCode = 'EU-2026';
-  let cachedGeoJSON = null;
 
   const MAP_W = 2400, MAP_H = 1750;
   let provinces = [];
@@ -634,7 +620,47 @@
   let waypointMode = false;
   let waypoints = [];
 
+  let cachedGeoJSON = null;
   const netChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('control_europe_mp') : null;
+
+  // Balancing-Formel: Kleine Länder erhalten Kompakt-Bonus (+60%), große Länder Überdehnungs-Malus (bis 45%)
+  function getNationEfficiency(provCount) {
+    if (provCount <= 0) return 1.0;
+    if (provCount <= 8) {
+      return +(1.60 - (provCount - 1) * 0.085).toFixed(2); // 1 Prov = 1.60x, 8 Prov = 1.00x
+    }
+    return +(Math.max(0.45, 1.0 - (provCount - 8) * 0.018)).toFixed(2); // 20 Prov = 0.78x, 40+ Prov = 0.45x
+  }
+
+  function calcArmyUpkeep(nationId) {
+    let inf = 0, tanks = 0, arty = 0, aa = 0, air = 0, ships = 0;
+    provinces.forEach(p => {
+      if (p.isSea) {
+        const nt = p.navalTroops[nationId];
+        if (nt) {
+          inf += nt.inf || 0; tanks += nt.tanks || 0; arty += nt.arty || 0; aa += nt.aa || 0; ships += nt.warships || 0;
+        }
+      } else {
+        if (p.owner === nationId) {
+          inf += p.infantry; tanks += p.tanks; arty += p.artillery; aa += p.antiAir;
+        }
+        if (p.airOwner === nationId) air += p.aircraft;
+      }
+    });
+    marches.forEach(m => {
+      if (m.owner === nationId) {
+        inf += m.infantry; tanks += m.tanks; arty += m.artillery; aa += m.antiAir; air += m.aircraft; ships += (m.warships || 0);
+      }
+    });
+    combats.forEach(c => {
+      if (c.attOwner === nationId) {
+        inf += c.attInf; tanks += c.attTanks; arty += c.attArty; aa += c.attAa;
+      }
+    });
+    // Moderater Sold pro Sekunde
+    const upkeep = (inf / 2500) * 1.0 + tanks * 0.45 + arty * 0.35 + aa * 0.30 + air * 0.60 + ships * 0.85;
+    return Math.floor(upkeep);
+  }
 
   const notifications = [];
   function pushNotif(text, type = 'info') {
@@ -686,7 +712,6 @@
     }
   ];
 
-  // Echte GeoJSON-Weltkartendaten einmalig laden & cachen
   async function ensureGeoJSON() {
     if (cachedGeoJSON) return cachedGeoJSON;
     const urls = [
@@ -696,10 +721,7 @@
     for (const u of urls) {
       try {
         const res = await fetch(u);
-        if (res.ok) {
-          cachedGeoJSON = await res.json();
-          return cachedGeoJSON;
-        }
+        if (res.ok) { cachedGeoJSON = await res.json(); return cachedGeoJSON; }
       } catch (e) {}
     }
     return null;
@@ -707,11 +729,11 @@
 
   function projectGeo(lon, lat, b) {
     const x = ((lon - b.lonMin) / (b.lonMax - b.lonMin)) * MAP_W;
-    const clampedLat = Math.max(-78, Math.min(78, lat));
+    const clampedLat = Math.max(-75, Math.min(82, lat));
     const rad = clampedLat * Math.PI / 180;
     const mercN = Math.log(Math.tan(Math.PI / 4 + rad / 2));
-    const minRad = Math.max(-78, b.latMin) * Math.PI / 180;
-    const maxRad = Math.min(78, b.latMax) * Math.PI / 180;
+    const minRad = Math.max(-75, b.latMin) * Math.PI / 180;
+    const maxRad = Math.min(82, b.latMax) * Math.PI / 180;
     const mercMin = Math.log(Math.tan(Math.PI / 4 + minRad / 2));
     const mercMax = Math.log(Math.tan(Math.PI / 4 + maxRad / 2));
     const y = MAP_H - ((mercN - mercMin) / (mercMax - mercMin)) * MAP_H;
@@ -728,35 +750,38 @@
     return inside;
   }
 
-  // Kreative, spannende fiktive Landmassen
-  function isFictionalLand(nx, ny, mapType) {
-    if (mapType === 'valyria_isles') {
-      // Großer Bogen-Kontinent im Westen/Norden + Vulkan-Zentralinsel + Drachen-Archipel im Osten
-      const westArc = Math.hypot((nx - 0.24) / 0.14, (ny - 0.52) / 0.34) <= 1.0 && Math.hypot((nx - 0.34) / 0.10, (ny - 0.50) / 0.18) > 1.0;
-      const northWing = Math.hypot((nx - 0.52) / 0.26, (ny - 0.20) / 0.11) <= 1.0;
-      const centralValyria = Math.hypot((nx - 0.49) / 0.11, (ny - 0.50) / 0.12) <= 1.0;
-      const eastDragon = Math.hypot((nx - 0.77) / 0.12, (ny - 0.44) / 0.22) <= 1.0;
-      const southIsles = Math.hypot((nx - 0.66) / 0.13, (ny - 0.78) / 0.10) <= 1.0 || Math.hypot((nx - 0.32) / 0.11, (ny - 0.80) / 0.08) <= 1.0;
-      const wave = 0.035 * Math.sin(nx * 24) * Math.cos(ny * 22);
-      return (westArc || northWing || centralValyria || eastDragon || southIsles) && (wave > -0.028);
+  function isFictionalLand(nx, ny, type) {
+    if (type === 'valyria_isles') {
+      const blobs = [
+        [0.48, 0.52, 0.16, 0.14],
+        [0.44, 0.22, 0.17, 0.09],
+        [0.24, 0.46, 0.09, 0.13],
+        [0.68, 0.36, 0.10, 0.12],
+        [0.78, 0.64, 0.08, 0.10],
+        [0.22, 0.22, 0.07, 0.07],
+        [0.56, 0.78, 0.11, 0.07],
+        [0.26, 0.76, 0.07, 0.07]
+      ];
+      return blobs.some(([ix, iy, rx, ry]) => {
+        const wave = 0.04 * Math.sin(nx * 24) * Math.cos(ny * 22);
+        return Math.hypot((nx - ix) / rx, (ny - iy) / ry) + wave <= 1.0;
+      });
     }
-    // maelstrom_ring: Ring-Kontinent mit Landbrücken zur Zitadelle im Zentrum
     const blobs = [
-      [0.50, 0.50, 0.11, 0.11], // Zentrumszitadelle
-      [0.50, 0.18, 0.16, 0.09], // Nord
-      [0.74, 0.28, 0.12, 0.12], // Nordost
-      [0.80, 0.56, 0.11, 0.14], // Ost
-      [0.66, 0.80, 0.14, 0.10], // Südost
-      [0.34, 0.80, 0.14, 0.10], // Südwest
-      [0.20, 0.56, 0.11, 0.14], // West
-      [0.26, 0.28, 0.12, 0.12], // Nordwest
-      [0.50, 0.34, 0.04, 0.06], // Landbrücke Nord
-      [0.50, 0.66, 0.04, 0.06], // Landbrücke Süd
-      [0.34, 0.50, 0.06, 0.04], // Landbrücke West
-      [0.66, 0.50, 0.06, 0.04]  // Landbrücke Ost
+      [0.50, 0.18, 0.15, 0.08],
+      [0.76, 0.36, 0.10, 0.15],
+      [0.72, 0.72, 0.12, 0.10],
+      [0.42, 0.80, 0.15, 0.08],
+      [0.22, 0.56, 0.09, 0.15],
+      [0.26, 0.26, 0.10, 0.10],
+      [0.50, 0.50, 0.09, 0.09],
+      [0.38, 0.41, 0.05, 0.04],
+      [0.62, 0.40, 0.05, 0.04],
+      [0.38, 0.59, 0.05, 0.04],
+      [0.62, 0.60, 0.05, 0.04]
     ];
     return blobs.some(([ix, iy, rx, ry]) => {
-      const wave = 0.03 * Math.sin(nx * 26) * Math.cos(ny * 24);
+      const wave = 0.035 * Math.sin(nx * 28) * Math.cos(ny * 26);
       return Math.hypot((nx - ix) / rx, (ny - iy) / ry) + wave <= 1.0;
     });
   }
@@ -782,7 +807,6 @@
     let rng = 2026 + mapType.length * 131;
     const rand = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
 
-    let usedGeo = false;
     if (scen.isGeo) {
       const geo = await ensureGeoJSON();
       const b = scen.bounds;
@@ -791,7 +815,6 @@
       const countryPolys = [];
 
       if (geo) {
-        usedGeo = true;
         geo.features.forEach(feat => {
           const p = feat.properties;
           const candidates = [p.ISO_A3, p.ADM0_A3, p.SOV_A3, p.BRK_A3].filter(Boolean);
@@ -831,44 +854,38 @@
             }
           }
         }
-
-        activeNations.forEach(n => {
-          const [cx, cy] = projectGeo(n.lon, n.lat, b);
-          seeds.push({ x: cx, y: cy, nation: n.id, isCapital: true, isSea: false });
-        });
-
-        let tries = 0;
-        while (seeds.length < 360 && tries < 28000) {
-          tries++;
-          const c = Math.floor(rand() * cols);
-          const r = Math.floor(rand() * rows);
-          const nat = nationGrid[r * cols + c];
-          if (!nat) continue;
-          const wx = c * STEP + STEP / 2, wy = r * STEP + STEP / 2;
-          if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 46)) continue;
-          seeds.push({ x: wx, y: wy, nation: nat, isCapital: false, isSea: false });
-        }
       }
-    }
 
-    if (!scen.isGeo || !usedGeo) {
-      // Fiktive Karte oder Offline-Fallback
-      const fallbackType = scen.isGeo ? 'valyria_isles' : mapType;
+      activeNations.forEach(n => {
+        const [cx, cy] = projectGeo(n.lon, n.lat, b);
+        seeds.push({ x: cx, y: cy, nation: n.id, isCapital: true, isSea: false });
+      });
+
+      let tries = 0;
+      while (seeds.length < 360 && tries < 28000) {
+        tries++;
+        const c = Math.floor(rand() * cols);
+        const r = Math.floor(rand() * rows);
+        const nat = nationGrid[r * cols + c];
+        if (!nat) continue;
+        const wx = c * STEP + STEP / 2, wy = r * STEP + STEP / 2;
+        if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 46)) continue;
+        seeds.push({ x: wx, y: wy, nation: nat, isCapital: false, isSea: false });
+      }
+    } else {
       const landMask = new Uint8Array(cols * rows);
       for (let r = 0; r < rows; r++) {
         const ny = (r + 0.5) / rows;
         for (let c = 0; c < cols; c++) {
           const nx = (c + 0.5) / cols;
-          if (isFictionalLand(nx, ny, fallbackType)) landMask[r * cols + c] = 1;
+          if (isFictionalLand(nx, ny, mapType)) landMask[r * cols + c] = 1;
         }
       }
 
-      activeNations.forEach((n, idx) => {
-        const fx = n.x !== undefined ? n.x : (0.2 + (idx % 5) * 0.15);
-        const fy = n.y !== undefined ? n.y : (0.25 + Math.floor(idx / 5) * 0.25);
-        let gx = Math.floor(fx * cols), gy = Math.floor(fy * rows);
+      activeNations.forEach(n => {
+        let gx = Math.floor(n.x * cols), gy = Math.floor(n.y * rows);
         if (!landMask[gy * cols + gx]) {
-          for (let rad = 1; rad < 30; rad++) {
+          for (let rad = 1; rad < 25; rad++) {
             let found = false;
             for (let dy = -rad; dy <= rad && !found; dy++) {
               for (let dx = -rad; dx <= rad && !found; dx++) {
@@ -893,11 +910,10 @@
         const wx = c * STEP + STEP / 2, wy = r * STEP + STEP / 2;
         if (seeds.some(s => Math.hypot(s.x - wx, s.y - wy) < 50)) continue;
 
-        let bestN = seeds[0].nation, bestD = Infinity;
-        seeds.forEach(s => {
-          if (!s.isCapital) return;
-          const d = Math.hypot(s.x - wx, s.y - wy);
-          if (d < bestD) { bestD = d; bestN = s.nation; }
+        let bestN = activeNations[0].id, bestD = Infinity;
+        activeNations.forEach(n => {
+          const d = Math.hypot(n.x * MAP_W - wx, n.y * MAP_H - wy);
+          if (d < bestD) { bestD = d; bestN = n.id; }
         });
         seeds.push({ x: wx, y: wy, nation: bestN, isCapital: false, isSea: false });
       }
@@ -909,7 +925,6 @@
       }
     }
 
-    // Gleichmäßige See-Provinzen auf dem Wasser verteilen
     const seaSpacing = 135;
     for (let y = seaSpacing * 0.5; y < MAP_H; y += seaSpacing) {
       for (let x = seaSpacing * 0.5; x < MAP_W; x += seaSpacing) {
@@ -932,7 +947,7 @@
         if (nat) {
           for (let i = 0; i < seeds.length; i++) {
             if (seeds[i].isSea) continue;
-            if (usedGeo && seeds[i].nation !== nat) continue;
+            if (scen.isGeo && seeds[i].nation !== nat) continue;
             const d = (seeds[i].x - wx) ** 2 + (seeds[i].y - wy) ** 2;
             if (d < bestD) { bestD = d; bestIdx = i; }
           }
@@ -952,6 +967,7 @@
       owner: s.nation,
       isCapital: s.isCapital,
       isSea: s.isSea,
+      occupiedTimer: 0, // > 0 bedeutet frisch erobert (nur 45% Output bis Integration)
       infantry: s.isCapital ? 5000 : 0,
       tanks: 0,
       artillery: 0,
@@ -1031,9 +1047,11 @@
     list.innerHTML = '';
     document.getElementById('nationCountLabel').textContent = activeNations.length;
     activeNations.forEach(n => {
+      const provsOfN = provinces.filter(p => !p.isSea && p.owner === n.id).length;
+      const effPct = Math.round(getNationEfficiency(provsOfN) * 100);
       const btn = document.createElement('button');
       btn.className = 'country-btn' + (n.id === playerNation ? ' selected' : '');
-      btn.innerHTML = `<span class="swatch" style="background:${n.color}"></span><span>${n.name}</span>`;
+      btn.innerHTML = `<span class="swatch" style="background:${n.color}"></span><span>${n.name} <small style="color:#94a3b8;">(${provsOfN}P | ⚖️${effPct}%)</small></span>`;
       btn.onclick = () => {
         playerNation = n.id;
         document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
@@ -1046,10 +1064,10 @@
   function renderServerBrowser() {
     const list = document.getElementById('serverList');
     const rooms = [
-      { code: 'EU-2026', name: 'Europa 1:1 – Taktik & Diplomatie', map: 'europe_modern', players: '5/28', diff: 'medium' },
-      { code: 'WORLD-1', name: 'Weltkarte 1:1 – Globale Vorherrschaft', map: 'world_all', players: '8/12', diff: 'hard' },
+      { code: 'EU-2026', name: 'Europa 1:1 – Taktik & Diplomatie', map: 'europe_modern', players: '5/25', diff: 'medium' },
+      { code: 'WORLD-1', name: 'Weltkarte 1:1 – Globale Vorherrschaft', map: 'world_all', players: '8/18', diff: 'hard' },
       { code: 'VAL-99', name: 'Valyria & Dracheninseln (Fiktiv)', map: 'valyria_isles', players: '4/8', diff: 'medium' },
-      { code: 'RING-04', name: 'Der Mahlstrom – Ring-Arena', map: 'maelstrom_ring', players: '3/8', diff: 'hard' }
+      { code: 'RING-04', name: 'Der Mahlstrom – Ring-Arena', map: 'maelstrom_ring', players: '3/7', diff: 'hard' }
     ];
     list.innerHTML = '';
     rooms.forEach(r => {
@@ -1395,9 +1413,12 @@
       }
     });
 
-    // 2. Ausbildungs-Warteschlangen
+    // 2. Ausbildungs-Warteschlangen & Besatzungs-Integration herunterzählen
     provinces.forEach(p => {
       if (p.isSea) return;
+      if (p.occupiedTimer > 0) {
+        p.occupiedTimer = Math.max(0, p.occupiedTimer - sdt);
+      }
       if (p.queue.length > 0) {
         const item = p.queue[0];
         item.remaining -= sdt;
@@ -1419,7 +1440,7 @@
       }
     });
 
-    // 3. Ausbalancierte Wirtschaft
+    // 3. Ausbalancierte Wirtschaft (Kompakt-Bonus vs. Überdehnungs-Malus & Armee-Sold)
     econTimer += sdt;
     if (econTimer >= 1.0) {
       econTimer -= 1.0;
@@ -1431,26 +1452,40 @@
         const s = stats[p.owner];
         if (!s) return;
         s.provs += 1;
-        s.moneyInc += 2 + p.cityLevel * 2;
-        s.mpInc += 25 + p.cityLevel * 35;
+        const occMult = p.occupiedTimer > 0 ? 0.45 : 1.0;
+        s.moneyInc += (2 + p.cityLevel * 2) * occMult;
+        s.mpInc += (25 + p.cityLevel * 35) * occMult;
       });
 
       Object.keys(nationState).forEach(nid => {
         const st = nationState[nid];
+        const provCount = stats[nid].provs;
+        const effMult = getNationEfficiency(provCount);
         const resMult = 1 + (st.research.econ1 || 0) * 0.10;
         const aiMult = nid === playerNation ? 1.0 : diff.aiIncomeMult;
-        const finalMoney = Math.round(stats[nid].moneyInc * resMult * aiMult);
-        const finalMp = Math.round(stats[nid].mpInc * resMult * aiMult);
-        st.money += finalMoney;
+        const upkeep = calcArmyUpkeep(nid);
+
+        const grossMoney = Math.round(stats[nid].moneyInc * effMult * resMult * aiMult);
+        const netMoney = grossMoney - upkeep;
+        const finalMp = Math.round(stats[nid].mpInc * effMult * resMult * aiMult);
+
+        st.money = Math.max(0, st.money + netMoney);
         st.manpower += finalMp;
         st.pp += 2;
+
         if (nid === playerNation) {
           document.getElementById('moneyVal').textContent = Math.floor(st.money);
-          document.getElementById('incomeVal').textContent = `(+${finalMoney}/s)`;
+          const sign = netMoney >= 0 ? '+' : '';
+          document.getElementById('incomeVal').textContent = `(${sign}${netMoney}/s | Sold: -${upkeep})`;
           document.getElementById('mpVal').textContent = formatNum(st.manpower);
           document.getElementById('mpIncVal').textContent = `(+${formatNum(finalMp)}/s)`;
           document.getElementById('ppVal').textContent = Math.floor(st.pp);
-          document.getElementById('provCount').textContent = stats[nid].provs;
+          document.getElementById('provCount').textContent = provCount;
+
+          const effEl = document.getElementById('effBadge');
+          const effPct = Math.round(effMult * 100);
+          effEl.textContent = `⚖️ ${effPct}%`;
+          effEl.style.color = effPct > 100 ? '#4ade80' : effPct < 90 ? '#f87171' : '#cbd5e1';
         }
       });
     }
@@ -1590,6 +1625,7 @@
             if (target.infantry + target.tanks + target.artillery + target.antiAir === 0) {
               const prevOwner = target.owner;
               target.owner = m.owner;
+              target.occupiedTimer = 35; // Neu eroberte Provinz hat 35s Besatzungs-Malus
               target.queue = [];
               if (m.owner === playerNation) {
                 const pNat = activeNations.find(n => n.id === prevOwner);
@@ -1622,7 +1658,7 @@
       }
     }
 
-    // 6. Langsamer Frontlinien-Kampf – KEIN Instant-Teleport nach Sieg!
+    // 6. Langsamer Frontlinien-Kampf inkl. Heimat-Verteidigungsbonus für kleine Länder
     for (let i = combats.length - 1; i >= 0; i--) {
       const c = combats[i];
       const def = provinces[c.toId];
@@ -1634,13 +1670,15 @@
 
       const attRes = nationState[c.attOwner].research;
       const defRes = nationState[def.owner].research;
+      const defProvCount = provinces.filter(p => !p.isSea && p.owner === def.owner).length;
+      const smallHomeBonus = defProvCount <= 8 ? 1.20 : 1.0;
 
       const attInfMult = 1 + (attRes.inf1 || 0) * 0.08 + (attRes.inf2 || 0) * 0.10 + (attRes.inf3 || 0) * 0.12;
       const attTankMult = 1 + (attRes.tankHeavy || 0) * 0.12;
       const defInfMult = 1 + (defRes.inf1 || 0) * 0.08 + (defRes.inf2 || 0) * 0.10 + (defRes.inf3 || 0) * 0.12;
       const defTankMult = 1 + (defRes.tankHeavy || 0) * 0.12;
       const aiDefScale = def.owner === playerNation ? 1.0 : diff.aiDefMult;
-      const defBonus = (1 + def.defLevel * 0.25) * aiDefScale;
+      const defBonus = (1 + def.defLevel * 0.25) * aiDefScale * smallHomeBonus;
 
       const attPower = (c.attInf * attInfMult) + (c.attTanks * 150 * attTankMult * 2.2) + (c.attArty * 90) + (c.attAa * 60);
       const defPower = ((def.infantry * defInfMult) + (def.tanks * 150 * defTankMult * 2.2) + (def.artillery * 90) + (def.antiAir * 60)) * defBonus;
@@ -1910,6 +1948,7 @@
       if (p.isCapital) headerTags.push('★');
       headerTags.push(`🏙️${p.cityLevel}`);
       if (p.defLevel > 0) headerTags.push(`🛡️${p.defLevel}`);
+      if (p.occupiedTimer > 0) headerTags.push('🏴');
 
       ctx.fillStyle = p.isCapital ? '#fde047' : 'rgba(248, 250, 252, 0.88)';
       ctx.font = 'bold 9.5px sans-serif';
@@ -2027,10 +2066,11 @@
     const nat = activeNations.find(n => n.id === targetOwner) || activeNations[0];
     const rel = getRelation(playerNation, targetOwner);
     const relText = rel === 'self' ? '' : rel === 'war' ? ' [⚔️ IM KRIEG]' : rel === 'ally' ? ' [🤝 BÜNDNIS]' : ' [🕊️ NEUTRAL]';
+    const occText = selectedProv.occupiedTimer > 0 ? ` | 🏴 Besetzt (${Math.ceil(selectedProv.occupiedTimer)}s)` : '';
     document.getElementById('selTitle').textContent = `${nat.name} ${selectedProv.isCapital ? '★ Hauptstadt' : 'Provinz'}${relText}`;
     document.getElementById('selTitle').style.color = nat.color;
     document.getElementById('selStats').textContent =
-      `Männer: ${formatNum(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)} | Art.: ${Math.floor(selectedProv.artillery)} | Flak: ${Math.floor(selectedProv.antiAir)} | Flugz.: ${Math.floor(selectedProv.aircraft)} | 🏙️ Stadt Lv.${selectedProv.cityLevel} | 🛡️ Defense Lv.${selectedProv.defLevel}`;
+      `Männer: ${formatNum(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)} | Art.: ${Math.floor(selectedProv.artillery)} | Flak: ${Math.floor(selectedProv.antiAir)} | Flugz.: ${Math.floor(selectedProv.aircraft)} | 🏙️ Lv.${selectedProv.cityLevel} | 🛡️ Lv.${selectedProv.defLevel}${occText}`;
 
     const qEl = document.getElementById('queueStatus');
     qEl.textContent = selectedProv.queue.length > 0
@@ -2141,8 +2181,10 @@
 
     if (selectedProv.owner === playerNation) {
       const st = nationState[playerNation];
-      const cityCost = 120 * selectedProv.cityLevel;
-      const defCost = 100 * (selectedProv.defLevel + 1);
+      const ownCount = provinces.filter(p => !p.isSea && p.owner === playerNation).length;
+      const smallDiscount = ownCount <= 8 ? 0.75 : 1.0;
+      const cityCost = Math.round(120 * selectedProv.cityLevel * smallDiscount);
+      const defCost = Math.round(100 * (selectedProv.defLevel + 1) * smallDiscount);
       const cityBtn = document.getElementById('upgCity');
       cityBtn.textContent = selectedProv.cityLevel >= 5 ? '🏙️ Stadt Max' : `🏙️ Stadt +1 (${cityCost}💰)`;
       cityBtn.disabled = selectedProv.cityLevel >= 5 || st.money < cityCost;
@@ -2456,15 +2498,18 @@
 
   document.getElementById('upgCity').onclick = () => {
     if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.cityLevel >= 5) return;
-    const cost = 120 * selectedProv.cityLevel;
+    const ownCount = provinces.filter(p => !p.isSea && p.owner === playerNation).length;
+    const cost = Math.round(120 * selectedProv.cityLevel * (ownCount <= 8 ? 0.75 : 1.0));
     if (nationState[playerNation].money < cost) return;
     nationState[playerNation].money -= cost;
     selectedProv.cityLevel += 1;
+    selectedProv.occupiedTimer = 0; // Stadtausbau befriedet besetzte Provinz sofort
     updateBottomPanel();
   };
   document.getElementById('upgDef').onclick = () => {
     if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.defLevel >= 5) return;
-    const cost = 100 * (selectedProv.defLevel + 1);
+    const ownCount = provinces.filter(p => !p.isSea && p.owner === playerNation).length;
+    const cost = Math.round(100 * (selectedProv.defLevel + 1) * (ownCount <= 8 ? 0.75 : 1.0));
     if (nationState[playerNation].money < cost) return;
     nationState[playerNation].money -= cost;
     selectedProv.defLevel += 1;
