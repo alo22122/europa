@@ -82,7 +82,7 @@
 
   /* Benachrichtigungs-Feed */
   #notifFeed {
-    position: fixed; top: 62px; right: 10px; width: 315px; max-width: calc(100vw - 20px);
+    position: fixed; top: 62px; right: 10px; width: 325px; max-width: calc(100vw - 20px);
     display: flex; flex-direction: column; gap: 6px; pointer-events: none; z-index: 45;
   }
   .notif-item {
@@ -105,13 +105,14 @@
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .split-group { display: flex; gap: 5px; flex-wrap: wrap; }
   .split-btn {
-    padding: 6px 9px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
+    padding: 7px 10px; border-radius: 7px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1;
     font-weight: 700; font-size: 12px; cursor: pointer;
   }
   .split-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
   .act-btn {
-    padding: 8px 11px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; color: #fff;
+    padding: 9px 12px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; color: #fff;
   }
+  .act-btn:active:not(:disabled) { transform: scale(0.96); }
   .btn-army { background: #16a34a; font-size: 13px; }
   .btn-city { background: #0284c7; }
   .btn-def { background: #4f46e5; }
@@ -150,7 +151,7 @@
   .strength-pill { background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
   .input-row { display: flex; gap: 6px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
   input[type="number"] {
-    width: 110px; padding: 7px 9px; border-radius: 8px; border: 1px solid #475569;
+    width: 115px; padding: 7px 9px; border-radius: 8px; border: 1px solid #475569;
     background: #0f172a; color: #fff; font-size: 14px; font-weight: 700;
     user-select: text; -webkit-user-select: text;
   }
@@ -266,7 +267,7 @@
     <span id="roomBadge" style="color:#94a3b8; font-size:11px;">[EU-2026]</span>
     <span id="playerName">Nation</span>
     <span style="color:#fbbf24;">💰 <span id="moneyVal">350</span> <small style="color:#94a3b8;" id="incomeVal">(+0/s)</small></span>
-    <span style="color:#4ade80;">👥 <span id="mpVal">6k</span> <small style="color:#94a3b8;" id="mpIncVal">(+0/s)</small></span>
+    <span style="color:#4ade80;">👥 <span id="mpVal">3.500</span> <small style="color:#94a3b8;" id="mpIncVal">(+0/s)</small></span>
     <span style="color:#c084fc;">🏛️ <span id="ppVal">60</span> <small style="color:#94a3b8;">(+2/s)</small></span>
     <span id="effBadge" title="Kompakt-Bonus für kleine Länder / Bürokratie-Malus für riesige Reiche" style="color:#4ade80;">⚖️ 100%</span>
     <span style="color:#38bdf8;">🏳️ <span id="provCount">0</span></span>
@@ -290,7 +291,7 @@
       <strong id="selTitle" style="font-size:15px;">Provinz</strong>
       <span id="selStats" style="font-size:12px; color:#cbd5e1; margin-left:8px;"></span>
       <div class="queue-bar" id="queueStatus"></div>
-      <div class="hint-bar" id="hintBar">Tippe Zielprovinz für kürzesten Weg | Kleine Länder erhalten Kompakt-Bonus, große Reiche zahlen Bürokratie &amp; Sold.</div>
+      <div class="hint-bar" id="hintBar">Eroberung dauert Zeit | Unter Beschuss können Truppen nicht bewegt oder ausgebildet werden.</div>
     </div>
     <div class="split-group">
       <button class="split-btn active" data-pct="1">100%</button>
@@ -301,14 +302,21 @@
     </div>
   </div>
 
-  <!-- Direkte Diplomatie-Aktionen & Casus-Belli-Fortschritt bei fremden Ländern -->
+  <!-- Feste Diplomatie-Buttons bei fremden Ländern -->
   <div id="foreignDipPanel" style="display:none; flex-direction:column; gap:6px;">
     <div class="cb-progress-wrap" id="cbProgressBox" style="display:none;">
       <span id="cbProgressLabel">📜 Fingiere Casus Belli...</span>
       <div class="cb-bar-bg"><div class="cb-bar-fill" id="cbBarFill" style="width:0%"></div></div>
-      <span id="cbTimeLeft">10.0s</span>
+      <span id="cbTimeLeft">12.0s</span>
     </div>
-    <div class="row" id="foreignDipButtons"></div>
+    <div class="row" style="justify-content:flex-start; gap:8px;">
+      <button class="act-btn" id="directCbBtn" style="background:#d97706;">📜 Casus Belli fingieren (40🏛️ | 12s)</button>
+      <button class="act-btn" id="directWarBtn" style="background:#dc2626; display:none;">⚔️ Krieg erklären (15🏛️)</button>
+      <button class="act-btn" id="directAllyBtn" style="background:#0284c7;">🤝 Bündnis anbieten (60🏛️)</button>
+      <button class="act-btn" id="directPeaceBtn" style="background:#16a34a; display:none;">🏳️ Frieden schließen (50🏛️)</button>
+      <button class="act-btn" id="directCallAllyBtn" style="background:#0d9488; display:none;">🆘 Hilfe im Krieg anfordern (30🏛️)</button>
+      <button class="act-btn" id="directLeaveAllyBtn" style="background:#b91c1c; display:none;">💔 Bündnis verlassen (25🏛️)</button>
+    </div>
   </div>
 
   <!-- Eigene Provinz- & Armee-Aktionen -->
@@ -342,10 +350,10 @@
         <span class="strength-pill" id="infStrengthRatio">1 Mann = 1.0 Stärke</span>
       </div>
       <div class="input-row">
-        <input type="number" id="infInput" min="100" step="500" value="2000">
+        <input type="number" id="infInput" min="100" step="250" value="1000">
         <button class="quick-btn" data-inf="500">500</button>
-        <button class="quick-btn" data-inf="2000">2k</button>
-        <button class="quick-btn" data-inf="5000">5k</button>
+        <button class="quick-btn" data-inf="1000">1.000</button>
+        <button class="quick-btn" data-inf="2500">2.500</button>
         <button class="quick-btn" id="infMaxBtn">Max</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="infCostPreview"></div>
@@ -359,10 +367,10 @@
       </div>
       <div style="font-size:11px; color:#f59e0b;" id="tankLockInfo"></div>
       <div class="input-row">
-        <input type="number" id="tankInput" min="1" step="5" value="5">
+        <input type="number" id="tankInput" min="1" step="2" value="4">
+        <button class="quick-btn" data-tank="2">2</button>
         <button class="quick-btn" data-tank="5">5</button>
         <button class="quick-btn" data-tank="15">15</button>
-        <button class="quick-btn" data-tank="40">40</button>
         <button class="quick-btn" id="tankMaxBtn">Max</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="tankCostPreview"></div>
@@ -376,10 +384,10 @@
       </div>
       <div style="font-size:11px; color:#f59e0b;" id="shipLockInfo"></div>
       <div class="input-row">
-        <input type="number" id="shipInput" min="1" step="1" value="2">
+        <input type="number" id="shipInput" min="1" step="1" value="1">
         <button class="quick-btn" data-ship="1">1</button>
         <button class="quick-btn" data-ship="3">3</button>
-        <button class="quick-btn" data-ship="8">8</button>
+        <button class="quick-btn" data-ship="6">6</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="shipCostPreview"></div>
       <button class="confirm-btn" style="background:#0369a1;" id="confirmShipBtn">Kriegsschiff bauen (Küstenprovinz)</button>
@@ -392,10 +400,10 @@
       </div>
       <div style="font-size:11px; color:#f59e0b;" id="artyLockInfo"></div>
       <div class="input-row">
-        <input type="number" id="artyInput" min="1" step="5" value="5">
+        <input type="number" id="artyInput" min="1" step="2" value="4">
+        <button class="quick-btn" data-arty="2">2</button>
         <button class="quick-btn" data-arty="5">5</button>
-        <button class="quick-btn" data-arty="15">15</button>
-        <button class="quick-btn" data-arty="30">30</button>
+        <button class="quick-btn" data-arty="12">12</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="artyCostPreview"></div>
       <button class="confirm-btn" style="background:#b45309;" id="confirmArtyBtn">Artillerie bauen</button>
@@ -404,14 +412,14 @@
     <div class="box">
       <div class="box-title">
         <span>📡 Anti-Luft / Flak (Luftabwehr: 2 Provinzen Range)</span>
-        <span class="strength-pill" id="aaStrengthRatio">1 Flak = Zerstört 1.5 Flugzeuge/s</span>
+        <span class="strength-pill" id="aaStrengthRatio">1 Flak = Zerstört Flugzeuge langsam</span>
       </div>
       <div style="font-size:11px; color:#f59e0b;" id="aaLockInfo"></div>
       <div class="input-row">
-        <input type="number" id="aaInput" min="1" step="5" value="5">
+        <input type="number" id="aaInput" min="1" step="2" value="4">
+        <button class="quick-btn" data-aa="2">2</button>
         <button class="quick-btn" data-aa="5">5</button>
-        <button class="quick-btn" data-aa="15">15</button>
-        <button class="quick-btn" data-aa="30">30</button>
+        <button class="quick-btn" data-aa="12">12</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="aaCostPreview"></div>
       <button class="confirm-btn" style="background:#4f46e5;" id="confirmAaBtn">Anti-Luft bauen</button>
@@ -424,10 +432,10 @@
       </div>
       <div style="font-size:11px; color:#f59e0b;" id="airLockInfo"></div>
       <div class="input-row">
-        <input type="number" id="airInput" min="1" step="5" value="5">
+        <input type="number" id="airInput" min="1" step="2" value="4">
+        <button class="quick-btn" data-air="2">2</button>
         <button class="quick-btn" data-air="5">5</button>
-        <button class="quick-btn" data-air="15">15</button>
-        <button class="quick-btn" data-air="30">30</button>
+        <button class="quick-btn" data-air="12">12</button>
       </div>
       <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px;" id="airCostPreview"></div>
       <button class="confirm-btn" style="background:#0284c7;" id="confirmAirBtn">Flugzeuge bauen</button>
@@ -449,13 +457,13 @@
 
 <!-- Diplomatie Modal -->
 <div class="modal-backdrop" id="dipModal">
-  <div class="modal-card" style="max-width:640px;">
+  <div class="modal-card" style="max-width:680px;">
     <div class="modal-header">
       <h2>🏛️ Diplomatie &amp; Politische Kraft (<span id="dipPpDisplay">60</span> 🏛️)</h2>
       <button class="close-btn" id="closeDipBtn">Schließen ✕</button>
     </div>
     <div style="font-size:12px; color:#94a3b8; margin-bottom:12px;">
-      Du kannst auch direkt auf der Karte ein gegnerisches Land antippen, um dort sofort Casus Belli zu fingieren oder Krieg zu erklären.
+      Verbündete unterstützen dich im Krieg, lehnen Bündnisse aber ab, wenn du bereits angegriffen wirst oder zu aggressiv expandierst.
     </div>
     <div id="dipList"></div>
   </div>
@@ -468,10 +476,10 @@
   let dpr = Math.min(2, window.devicePixelRatio || 1);
 
   const DIFFICULTIES = {
-    easy:       { label: 'Einfach',   aiIncomeMult: 0.65, aiDefMult: 0.80, aiTrainDelay: 5.5, aiMaxTrain: 3000 },
-    medium:     { label: 'Mittel',    aiIncomeMult: 1.00, aiDefMult: 1.00, aiTrainDelay: 4.0, aiMaxTrain: 5000 },
-    hard:       { label: 'Schwer',    aiIncomeMult: 1.45, aiDefMult: 1.30, aiTrainDelay: 2.8, aiMaxTrain: 9000 },
-    impossible: { label: 'Unmöglich', aiIncomeMult: 2.20, aiDefMult: 1.70, aiTrainDelay: 2.0, aiMaxTrain: 15000 }
+    easy:       { label: 'Einfach',   aiScaleRatio: 0.70, aiDefMult: 0.85, aiThinkDelay: 4.0 },
+    medium:     { label: 'Mittel',    aiScaleRatio: 0.90, aiDefMult: 1.00, aiThinkDelay: 2.8 },
+    hard:       { label: 'Schwer',    aiScaleRatio: 1.15, aiDefMult: 1.25, aiThinkDelay: 2.1 },
+    impossible: { label: 'Unmöglich', aiScaleRatio: 1.45, aiDefMult: 1.55, aiThinkDelay: 1.5 }
   };
   let selectedDiff = 'medium';
 
@@ -619,47 +627,53 @@
   let cam = { x: 0, y: 0, scale: 0.65 };
   let waypointMode = false;
   let waypoints = [];
+  let animTime = 0;
 
   let cachedGeoJSON = null;
   const netChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('control_europe_mp') : null;
 
-  // Balancing-Formel: Kleine Länder erhalten Kompakt-Bonus (+60%), große Länder Überdehnungs-Malus (bis 45%)
-  function getNationEfficiency(provCount) {
-    if (provCount <= 0) return 1.0;
-    if (provCount <= 8) {
-      return +(1.60 - (provCount - 1) * 0.085).toFixed(2); // 1 Prov = 1.60x, 8 Prov = 1.00x
-    }
-    return +(Math.max(0.45, 1.0 - (provCount - 8) * 0.018)).toFixed(2); // 20 Prov = 0.78x, 40+ Prov = 0.45x
+  function formatExactNumber(n) {
+    n = Math.floor(n);
+    if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+    return n.toLocaleString('de-DE');
   }
 
-  function calcArmyUpkeep(nationId) {
-    let inf = 0, tanks = 0, arty = 0, aa = 0, air = 0, ships = 0;
+  function getNationEfficiency(provCount) {
+    if (provCount <= 0) return 1.0;
+    if (provCount <= 8) return +(1.50 - (provCount - 1) * 0.07).toFixed(2);
+    return +(Math.max(0.45, 1.0 - (provCount - 8) * 0.018)).toFixed(2);
+  }
+
+  function getNationMilitaryPower(nationId) {
+    let power = 0;
     provinces.forEach(p => {
       if (p.isSea) {
         const nt = p.navalTroops[nationId];
-        if (nt) {
-          inf += nt.inf || 0; tanks += nt.tanks || 0; arty += nt.arty || 0; aa += nt.aa || 0; ships += nt.warships || 0;
-        }
+        if (nt) power += (nt.inf || 0) + (nt.tanks || 0) * 150 + (nt.arty || 0) * 120 + (nt.aa || 0) * 100 + (nt.warships || 0) * 200;
       } else {
-        if (p.owner === nationId) {
-          inf += p.infantry; tanks += p.tanks; arty += p.artillery; aa += p.antiAir;
-        }
-        if (p.airOwner === nationId) air += p.aircraft;
+        if (p.owner === nationId) power += p.infantry + p.tanks * 150 + p.artillery * 120 + p.antiAir * 100;
+        if (p.airOwner === nationId) power += p.aircraft * 180;
       }
     });
     marches.forEach(m => {
-      if (m.owner === nationId) {
-        inf += m.infantry; tanks += m.tanks; arty += m.artillery; aa += m.antiAir; air += m.aircraft; ships += (m.warships || 0);
-      }
+      if (m.owner === nationId) power += m.infantry + m.tanks * 150 + m.artillery * 120 + m.antiAir * 100 + m.aircraft * 180 + (m.warships || 0) * 200;
     });
     combats.forEach(c => {
-      if (c.attOwner === nationId) {
-        inf += c.attInf; tanks += c.attTanks; arty += c.attArty; aa += c.attAa;
-      }
+      if (c.attOwner === nationId) power += c.attInf + c.attTanks * 150 + c.attArty * 120 + c.attAa * 100;
     });
-    // Moderater Sold pro Sekunde
-    const upkeep = (inf / 2500) * 1.0 + tanks * 0.45 + arty * 0.35 + aa * 0.30 + air * 0.60 + ships * 0.85;
-    return Math.floor(upkeep);
+    return power;
+  }
+
+  function calcArmyUpkeep(nationId) {
+    const power = getNationMilitaryPower(nationId);
+    return Math.floor((power / 2500) * 1.1);
+  }
+
+  function isProvinceInCombat(provId) {
+    const p = provinces[provId];
+    if (!p) return false;
+    if (p.captureProgress > 0 && p.captureOwner) return true;
+    return combats.some(c => c.toId === provId || c.fromId === provId);
   }
 
   const notifications = [];
@@ -677,37 +691,84 @@
     setTimeout(() => { item.remove(); }, 5500);
   }
 
+  // Kluge Bündnis-Entscheidungslogik der KI
+  function evaluateAllianceOffer(offererId, targetAiId) {
+    const aiSt = nationState[targetAiId];
+    const offSt = nationState[offererId];
+    if (!aiSt || !offSt) return { accept: false, reason: 'Unbekannte Nation.' };
+
+    if ((aiSt.allianceCooldown[offererId] || 0) > 0) {
+      return { accept: false, reason: `Kürzlicher Bündnisbruch – noch ${Math.ceil(aiSt.allianceCooldown[offererId])}s Misstrauen.` };
+    }
+
+    // 1. Wenn der Anfragende gerade angegriffen wird / im Krieg ist
+    if (offSt.wars.size > 0) {
+      const sharesEnemy = [...offSt.wars].some(w => aiSt.wars.has(w));
+      if (!sharesEnemy) {
+        const offPow = getNationMilitaryPower(offererId);
+        const enemyPow = [...offSt.wars].reduce((acc, w) => acc + getNationMilitaryPower(w), 0);
+        if (offPow < enemyPow * 1.15 || Math.random() < 0.78) {
+          return { accept: false, reason: 'Abgelehnt: Wir lassen uns nicht in deinen laufenden Krieg hineinziehen!' };
+        }
+      }
+    }
+
+    // 2. Aggressions-Check (zu viele Eroberungen schrecken Nachbarn ab)
+    if (offSt.conquests >= 5 && Math.random() < 0.65) {
+      return { accept: false, reason: 'Abgelehnt: Deine aggressive Expansion macht uns misstrauisch.' };
+    }
+
+    // 3. Machtverhältnis-Check (sehr starke KI braucht schwache Partner selten)
+    const aiPow = getNationMilitaryPower(targetAiId);
+    const offPow = getNationMilitaryPower(offererId);
+    if (aiPow > offPow * 2.2 && aiSt.wars.size === 0 && Math.random() < 0.60) {
+      return { accept: false, reason: 'Abgelehnt: Wir sind stark genug und brauchen kein Bündnis.' };
+    }
+
+    return { accept: true, reason: 'Angenommen!' };
+  }
+
+  function leaveAlliance(nationA, nationB) {
+    const stA = nationState[nationA];
+    const stB = nationState[nationB];
+    if (!stA || !stB) return;
+    stA.allies.delete(nationB);
+    stB.allies.delete(nationA);
+    stA.allianceCooldown[nationB] = 25;
+    stB.allianceCooldown[nationA] = 25;
+  }
+
   const TREE_BRANCHES = [
     {
       name: '🪖 Infanterie-Ast',
       nodes: [
-        { key: 'inf1', title: 'Gewehr-Doktrin', max: 3, req: null, cost: lv => 180 + lv * 140, time: lv => 10 + lv * 4, desc: lv => `+${(lv + 1) * 8}% Männer-Stärke` },
-        { key: 'inf2', title: 'Sturmtruppen', max: 3, req: 'inf1', cost: lv => 300 + lv * 180, time: lv => 13 + lv * 4, desc: lv => `+${(lv + 1) * 10}% Angriff & Tempo` },
-        { key: 'inf3', title: 'Elite-Infanterie', max: 2, req: 'inf2', cost: lv => 480 + lv * 260, time: lv => 16 + lv * 5, desc: lv => `+${(lv + 1) * 12}% Männer-Kampfkraft` }
+        { key: 'inf1', title: 'Gewehr-Doktrin', max: 3, req: null, cost: lv => 180 + lv * 140, time: lv => 12 + lv * 4, desc: lv => `+${(lv + 1) * 8}% Männer-Stärke` },
+        { key: 'inf2', title: 'Sturmtruppen', max: 3, req: 'inf1', cost: lv => 300 + lv * 180, time: lv => 15 + lv * 4, desc: lv => `+${(lv + 1) * 10}% Angriff & Tempo` },
+        { key: 'inf3', title: 'Elite-Infanterie', max: 2, req: 'inf2', cost: lv => 480 + lv * 260, time: lv => 18 + lv * 5, desc: lv => `+${(lv + 1) * 12}% Männer-Kampfkraft` }
       ]
     },
     {
       name: '🛡️ Panzer & Artillerie',
       nodes: [
-        { key: 'tankUnlock', title: 'Panzer-Prototyp', max: 1, req: null, cost: () => 340, time: () => 14, desc: () => 'Schaltet Panzer frei (1 = 150 Männer)' },
-        { key: 'tankHeavy', title: 'Schwere Panzerung', max: 3, req: 'tankUnlock', cost: lv => 340 + lv * 200, time: lv => 14 + lv * 5, desc: lv => `+${(lv + 1) * 12}% Panzer-Stärke` },
-        { key: 'artyUnlock', title: 'Feldartillerie', max: 2, req: 'tankUnlock', cost: lv => 320 + lv * 220, time: lv => 14 + lv * 5, desc: lv => lv === 0 ? 'Schaltet Artillerie frei (2 Prov. Range)' : '+20% Artillerie-Schaden' }
+        { key: 'tankUnlock', title: 'Panzer-Prototyp', max: 1, req: null, cost: () => 340, time: () => 16, desc: () => 'Schaltet Panzer frei (1 = 150 Männer)' },
+        { key: 'tankHeavy', title: 'Schwere Panzerung', max: 3, req: 'tankUnlock', cost: lv => 340 + lv * 200, time: lv => 16 + lv * 5, desc: lv => `+${(lv + 1) * 12}% Panzer-Stärke` },
+        { key: 'artyUnlock', title: 'Feldartillerie', max: 2, req: 'tankUnlock', cost: lv => 320 + lv * 220, time: lv => 15 + lv * 5, desc: lv => lv === 0 ? 'Schaltet Artillerie frei (2 Prov. Range)' : '+20% Artillerie-Schaden' }
       ]
     },
     {
       name: '✈️ Luftwaffe & Flak',
       nodes: [
-        { key: 'aaUnlock', title: 'Flak-Geschütze', max: 2, req: null, cost: lv => 260 + lv * 200, time: lv => 12 + lv * 4, desc: lv => lv === 0 ? 'Schaltet Anti-Luft frei (2 Prov. Range)' : '+25% Flak-Schaden' },
-        { key: 'airUnlock', title: 'Jagdbomber', max: 1, req: 'aaUnlock', cost: () => 400, time: () => 16, desc: () => 'Schaltet Flugzeuge frei' },
-        { key: 'airAdv', title: 'Luftüberlegenheit', max: 3, req: 'airUnlock', cost: lv => 380 + lv * 220, time: lv => 15 + lv * 5, desc: lv => `+${(lv + 1) * 15}% Flugzeug-Schaden` }
+        { key: 'aaUnlock', title: 'Flak-Geschütze', max: 2, req: null, cost: lv => 260 + lv * 200, time: lv => 14 + lv * 4, desc: lv => lv === 0 ? 'Schaltet Anti-Luft frei (2 Prov. Range)' : '+25% Flak-Schaden' },
+        { key: 'airUnlock', title: 'Jagdbomber', max: 1, req: 'aaUnlock', cost: () => 400, time: () => 18, desc: () => 'Schaltet Flugzeuge frei' },
+        { key: 'airAdv', title: 'Luftüberlegenheit', max: 3, req: 'airUnlock', cost: lv => 380 + lv * 220, time: lv => 16 + lv * 5, desc: lv => `+${(lv + 1) * 15}% Flugzeug-Schaden` }
       ]
     },
     {
       name: '⚓ Marine & Wirtschaft',
       nodes: [
-        { key: 'econ1', title: 'Kriegsindustrie', max: 3, req: null, cost: lv => 200 + lv * 160, time: lv => 10 + lv * 4, desc: lv => `+${(lv + 1) * 10}% Geld & Manpower` },
-        { key: 'warshipTech', title: 'Kriegsschiffe', max: 2, req: 'econ1', cost: lv => 280 + lv * 220, time: lv => 13 + lv * 4, desc: lv => lv === 0 ? 'Schaltet Kampfschiffe frei & -25% Einschiffung' : '+25% Kriegsschiff-Feuerkraft' },
-        { key: 'trainFast', title: 'Massenausbildung', max: 3, req: 'econ1', cost: lv => 240 + lv * 180, time: lv => 11 + lv * 4, desc: lv => `-${(lv + 1) * 8}% Ausbildungszeit` }
+        { key: 'econ1', title: 'Kriegsindustrie', max: 3, req: null, cost: lv => 200 + lv * 160, time: lv => 12 + lv * 4, desc: lv => `+${(lv + 1) * 10}% Geld & Manpower` },
+        { key: 'warshipTech', title: 'Kriegsschiffe', max: 2, req: 'econ1', cost: lv => 280 + lv * 220, time: lv => 15 + lv * 4, desc: lv => lv === 0 ? 'Schaltet Kampfschiffe frei & -25% Einschiffung' : '+25% Kriegsschiff-Feuerkraft' },
+        { key: 'trainFast', title: 'Massenausbildung', max: 3, req: 'econ1', cost: lv => 240 + lv * 180, time: lv => 13 + lv * 4, desc: lv => `-${(lv + 1) * 8}% Ausbildungszeit` }
       ]
     }
   ];
@@ -753,37 +814,19 @@
   function isFictionalLand(nx, ny, type) {
     if (type === 'valyria_isles') {
       const blobs = [
-        [0.48, 0.52, 0.16, 0.14],
-        [0.44, 0.22, 0.17, 0.09],
-        [0.24, 0.46, 0.09, 0.13],
-        [0.68, 0.36, 0.10, 0.12],
-        [0.78, 0.64, 0.08, 0.10],
-        [0.22, 0.22, 0.07, 0.07],
-        [0.56, 0.78, 0.11, 0.07],
-        [0.26, 0.76, 0.07, 0.07]
+        [0.48, 0.52, 0.16, 0.14], [0.44, 0.22, 0.17, 0.09], [0.24, 0.46, 0.09, 0.13],
+        [0.68, 0.36, 0.10, 0.12], [0.78, 0.64, 0.08, 0.10], [0.22, 0.22, 0.07, 0.07],
+        [0.56, 0.78, 0.11, 0.07], [0.26, 0.76, 0.07, 0.07]
       ];
-      return blobs.some(([ix, iy, rx, ry]) => {
-        const wave = 0.04 * Math.sin(nx * 24) * Math.cos(ny * 22);
-        return Math.hypot((nx - ix) / rx, (ny - iy) / ry) + wave <= 1.0;
-      });
+      return blobs.some(([ix, iy, rx, ry]) => Math.hypot((nx - ix) / rx, (ny - iy) / ry) + 0.04 * Math.sin(nx * 24) * Math.cos(ny * 22) <= 1.0);
     }
     const blobs = [
-      [0.50, 0.18, 0.15, 0.08],
-      [0.76, 0.36, 0.10, 0.15],
-      [0.72, 0.72, 0.12, 0.10],
-      [0.42, 0.80, 0.15, 0.08],
-      [0.22, 0.56, 0.09, 0.15],
-      [0.26, 0.26, 0.10, 0.10],
-      [0.50, 0.50, 0.09, 0.09],
-      [0.38, 0.41, 0.05, 0.04],
-      [0.62, 0.40, 0.05, 0.04],
-      [0.38, 0.59, 0.05, 0.04],
-      [0.62, 0.60, 0.05, 0.04]
+      [0.50, 0.18, 0.15, 0.08], [0.76, 0.36, 0.10, 0.15], [0.72, 0.72, 0.12, 0.10],
+      [0.42, 0.80, 0.15, 0.08], [0.22, 0.56, 0.09, 0.15], [0.26, 0.26, 0.10, 0.10],
+      [0.50, 0.50, 0.09, 0.09], [0.38, 0.41, 0.05, 0.04], [0.62, 0.40, 0.05, 0.04],
+      [0.38, 0.59, 0.05, 0.04], [0.62, 0.60, 0.05, 0.04]
     ];
-    return blobs.some(([ix, iy, rx, ry]) => {
-      const wave = 0.035 * Math.sin(nx * 28) * Math.cos(ny * 26);
-      return Math.hypot((nx - ix) / rx, (ny - iy) / ry) + wave <= 1.0;
-    });
+    return blobs.some(([ix, iy, rx, ry]) => Math.hypot((nx - ix) / rx, (ny - iy) / ry) + 0.035 * Math.sin(nx * 28) * Math.cos(ny * 26) <= 1.0);
   }
 
   async function buildScenarioMap(mapType) {
@@ -967,7 +1010,10 @@
       owner: s.nation,
       isCapital: s.isCapital,
       isSea: s.isSea,
-      occupiedTimer: 0, // > 0 bedeutet frisch erobert (nur 45% Output bis Integration)
+      occupiedTimer: 0,
+      captureProgress: 0,
+      captureOwner: null,
+      captureUnits: null,
       infantry: s.isCapital ? 5000 : 0,
       tanks: 0,
       artillery: 0,
@@ -1022,10 +1068,12 @@
       TREE_BRANCHES.forEach(b => b.nodes.forEach(nd => { resMap[nd.key] = 0; }));
       nationState[n.id] = {
         money: 350,
-        manpower: 6000,
+        manpower: 3500,
         pp: 60,
+        conquests: 0,
         wars: new Set(),
         allies: new Set(),
+        allianceCooldown: {},
         casusBelli: {},
         activeResearches: [],
         research: resMap
@@ -1267,6 +1315,12 @@
 
   function dispatchRoute(fromProv, pathIds) {
     if (!fromProv || pathIds.length === 0) return;
+
+    if (!fromProv.isSea && fromProv.owner === playerNation && isProvinceInCombat(fromProv.id)) {
+      pushNotif('⚔️ Provinz steht unter Angriff! Truppen sind im Gefecht gebunden.', 'warn');
+      return;
+    }
+
     const isSeaOrigin = fromProv.isSea && fromProv.navalTroops[playerNation];
     if (!isSeaOrigin && fromProv.owner !== playerNation && fromProv.airOwner !== playerNation) return;
 
@@ -1278,7 +1332,7 @@
       marches.push({
         fromId: fromProv.id, toId: to.id, owner: playerNation,
         infantry: 0, tanks: 0, artillery: 0, antiAir: 0, aircraft: sendAir, warships: 0,
-        isShip: false, embarking: 0, progress: 0, duration: 1.5, nextPath: pathIds.slice(1)
+        isShip: false, embarking: 0, progress: 0, duration: 2.2, nextPath: pathIds.slice(1)
       });
       updateBottomPanel();
       return;
@@ -1334,7 +1388,7 @@
 
     const enteringWater = !fromProv.isSea && to.isSea && (sendInf + sendTanks + sendArty + sendAa > 0);
     const shipLv = nationState[playerNation].research.warshipTech || 0;
-    const embarkTime = enteringWater ? Math.max(1.5, 4.0 * (1 - shipLv * 0.25)) : 0;
+    const embarkTime = enteringWater ? Math.max(2.0, 5.0 * (1 - shipLv * 0.25)) : 0;
 
     if (!fromProv.isSea && !to.isSea && to.owner !== playerNation && getRelation(playerNation, to.owner) === 'war' &&
         (to.infantry + to.tanks + to.artillery + to.antiAir > 0)) {
@@ -1361,7 +1415,7 @@
         embarking: embarkTime,
         embarkTotal: embarkTime,
         progress: 0,
-        duration: Math.max(2.2, dist / 24),
+        duration: Math.max(3.5, dist / 16),
         nextPath: remainingPath
       });
     }
@@ -1372,9 +1426,10 @@
   function update(dt) {
     if (!started || gameSpeed === 0) return;
     const sdt = dt * gameSpeed;
+    animTime += sdt;
     const diff = DIFFICULTIES[selectedDiff];
 
-    // 1. 2 Research-Slots & Casus-Belli-Fortschritt
+    // 1. 2 Research-Slots, Casus-Belli-Fortschritt & Bündnis-Cooldowns
     Object.keys(nationState).forEach(nid => {
       const st = nationState[nid];
       for (let i = st.activeResearches.length - 1; i >= 0; i--) {
@@ -1401,6 +1456,12 @@
         }
       });
 
+      Object.keys(st.allianceCooldown).forEach(otherId => {
+        if (st.allianceCooldown[otherId] > 0) {
+          st.allianceCooldown[otherId] = Math.max(0, st.allianceCooldown[otherId] - sdt);
+        }
+      });
+
       if (nid === playerNation) {
         document.getElementById('topResTimer').textContent = `(${st.activeResearches.length}/2)`;
         if (document.getElementById('researchModal').style.display === 'flex') {
@@ -1413,13 +1474,53 @@
       }
     });
 
-    // 2. Ausbildungs-Warteschlangen & Besatzungs-Integration herunterzählen
+    // 2. Ausbildungs-Warteschlangen (pausiert unter Angriff!) & Langsame Provinz-Eroberung
     provinces.forEach(p => {
       if (p.isSea) return;
-      if (p.occupiedTimer > 0) {
-        p.occupiedTimer = Math.max(0, p.occupiedTimer - sdt);
+      if (p.occupiedTimer > 0) p.occupiedTimer = Math.max(0, p.occupiedTimer - sdt);
+
+      if (p.captureProgress > 0 && p.captureOwner) {
+        const underAttack = combats.some(c => c.toId === p.id);
+        if (!underAttack) {
+          p.captureProgress += sdt / 6.5;
+          if (p.captureProgress >= 1) {
+            const prevOwner = p.owner;
+            p.owner = p.captureOwner;
+            p.occupiedTimer = 40;
+            p.queue = [];
+            if (nationState[p.owner]) nationState[p.owner].conquests += 1;
+            if (p.captureUnits) {
+              p.infantry = p.captureUnits.inf || 0;
+              p.tanks = p.captureUnits.tanks || 0;
+              p.artillery = p.captureUnits.arty || 0;
+              p.antiAir = p.captureUnits.aa || 0;
+              const remPath = p.captureUnits.nextPath || [];
+              if (remPath.length > 0 && (p.infantry + p.tanks + p.artillery + p.antiAir > 0)) {
+                const nxtId = remPath[0], rest = remPath.slice(1), nxtProv = provinces[nxtId];
+                const d = Math.hypot(nxtProv.cx - p.cx, nxtProv.cy - p.cy);
+                marches.push({
+                  fromId: p.id, toId: nxtId, owner: p.owner,
+                  infantry: p.infantry, tanks: p.tanks, artillery: p.artillery, antiAir: p.antiAir, aircraft: 0, warships: 0,
+                  isShip: nxtProv.isSea, embarking: 0, embarkTotal: 0, progress: 0, duration: Math.max(3.5, d / 16), nextPath: rest
+                });
+                p.infantry = 0; p.tanks = 0; p.artillery = 0; p.antiAir = 0;
+              }
+            }
+            if (p.owner === playerNation) {
+              const pNat = activeNations.find(n => n.id === prevOwner);
+              pushNotif(`🏳️ Provinz von ${pNat?.name || prevOwner} vollständig besetzt!`, 'good');
+            } else if (prevOwner === playerNation) {
+              const aNat = activeNations.find(n => n.id === p.owner);
+              pushNotif(`⚠️ ${aNat?.name || p.owner} hat eine deiner Provinzen erobert!`, 'war');
+            }
+            p.captureProgress = 0;
+            p.captureOwner = null;
+            p.captureUnits = null;
+          }
+        }
       }
-      if (p.queue.length > 0) {
+
+      if (p.queue.length > 0 && !isProvinceInCombat(p.id)) {
         const item = p.queue[0];
         item.remaining -= sdt;
         if (item.remaining <= 0) {
@@ -1440,7 +1541,7 @@
       }
     });
 
-    // 3. Ausbalancierte Wirtschaft (Kompakt-Bonus vs. Überdehnungs-Malus & Armee-Sold)
+    // 3. Wirtschaft
     econTimer += sdt;
     if (econTimer >= 1.0) {
       econTimer -= 1.0;
@@ -1453,21 +1554,29 @@
         if (!s) return;
         s.provs += 1;
         const occMult = p.occupiedTimer > 0 ? 0.45 : 1.0;
-        s.moneyInc += (2 + p.cityLevel * 2) * occMult;
-        s.mpInc += (25 + p.cityLevel * 35) * occMult;
+        s.moneyInc += (2 + p.cityLevel * 1.8) * occMult;
+        s.mpInc += (4 + p.cityLevel * 3.5) * occMult;
       });
+
+      const playerPow = getNationMilitaryPower(playerNation);
 
       Object.keys(nationState).forEach(nid => {
         const st = nationState[nid];
         const provCount = stats[nid].provs;
         const effMult = getNationEfficiency(provCount);
         const resMult = 1 + (st.research.econ1 || 0) * 0.10;
-        const aiMult = nid === playerNation ? 1.0 : diff.aiIncomeMult;
         const upkeep = calcArmyUpkeep(nid);
 
-        const grossMoney = Math.round(stats[nid].moneyInc * effMult * resMult * aiMult);
+        let aiAdaptMult = 1.0;
+        if (nid !== playerNation) {
+          const aiPow = getNationMilitaryPower(nid);
+          const targetPow = Math.max(5000, playerPow * diff.aiScaleRatio);
+          aiAdaptMult = aiPow < targetPow ? 1.18 : 0.78;
+        }
+
+        const grossMoney = Math.round(stats[nid].moneyInc * effMult * resMult * aiAdaptMult);
         const netMoney = grossMoney - upkeep;
-        const finalMp = Math.round(stats[nid].mpInc * effMult * resMult * aiMult);
+        const finalMp = Math.round(stats[nid].mpInc * effMult * resMult * aiAdaptMult);
 
         st.money = Math.max(0, st.money + netMoney);
         st.manpower += finalMp;
@@ -1477,8 +1586,8 @@
           document.getElementById('moneyVal').textContent = Math.floor(st.money);
           const sign = netMoney >= 0 ? '+' : '';
           document.getElementById('incomeVal').textContent = `(${sign}${netMoney}/s | Sold: -${upkeep})`;
-          document.getElementById('mpVal').textContent = formatNum(st.manpower);
-          document.getElementById('mpIncVal').textContent = `(+${formatNum(finalMp)}/s)`;
+          document.getElementById('mpVal').textContent = formatExactNumber(st.manpower);
+          document.getElementById('mpIncVal').textContent = `(+${formatExactNumber(finalMp)}/s)`;
           document.getElementById('ppVal').textContent = Math.floor(st.pp);
           document.getElementById('provCount').textContent = provCount;
 
@@ -1508,8 +1617,8 @@
               const powA = (fleetA.warships || 0) * 220 * multA + (fleetA.inf || 0) * 0.15 + (fleetA.tanks || 0) * 15;
               const powB = (fleetB.warships || 0) * 220 * multB + (fleetB.inf || 0) * 0.15 + (fleetB.tanks || 0) * 15;
 
-              const dmgB = powA * 0.08 * sdt;
-              const dmgA = powB * 0.08 * sdt;
+              const dmgB = powA * 0.045 * sdt;
+              const dmgA = powB * 0.045 * sdt;
 
               if (fleetB.warships > 0) fleetB.warships = Math.max(0, fleetB.warships - dmgB / 220);
               else if (fleetB.inf > 0) fleetB.inf = Math.max(0, fleetB.inf - dmgB);
@@ -1529,7 +1638,7 @@
 
       if (p.aircraft > 0 && p.airOwner && p.owner !== p.airOwner && getRelation(p.airOwner, p.owner) === 'war') {
         const airBonus = 1 + (nationState[p.airOwner]?.research.airAdv || 0) * 0.15;
-        const groundDmg = p.aircraft * 180 * airBonus * 0.06 * sdt;
+        const groundDmg = p.aircraft * 180 * airBonus * 0.035 * sdt;
         if (p.infantry > 0) p.infantry = Math.max(0, p.infantry - groundDmg);
         else if (p.tanks > 0) p.tanks = Math.max(0, p.tanks - groundDmg / 150);
         else if (p.artillery > 0) p.artillery = Math.max(0, p.artillery - groundDmg / 120);
@@ -1537,7 +1646,7 @@
 
         const groundUnits = p.infantry / 150 + p.tanks + p.artillery;
         if (groundUnits > 0) {
-          p.aircraft = Math.max(0, p.aircraft - Math.min(0.6, groundUnits * 0.015) * sdt);
+          p.aircraft = Math.max(0, p.aircraft - Math.min(0.45, groundUnits * 0.012) * sdt);
           if (p.aircraft <= 0) p.airOwner = null;
         }
       }
@@ -1547,7 +1656,7 @@
         const inRange = [{ prov: p, dist: 0 }, ...getProvincesInRange(p.id, 2)];
         for (const { prov: tp } of inRange) {
           if (tp.aircraft > 0 && tp.airOwner && tp.airOwner !== p.owner && getRelation(p.owner, tp.airOwner) === 'war') {
-            tp.aircraft = Math.max(0, tp.aircraft - p.antiAir * 1.5 * aaBonus * sdt);
+            tp.aircraft = Math.max(0, tp.aircraft - p.antiAir * 1.1 * aaBonus * sdt);
             if (tp.aircraft <= 0) tp.airOwner = null;
             break;
           }
@@ -1560,7 +1669,7 @@
         for (const { prov: tp } of inRange) {
           if (!tp.isSea && tp.owner !== p.owner && getRelation(p.owner, tp.owner) === 'war' &&
               (tp.infantry + tp.tanks + tp.artillery + tp.antiAir > 0)) {
-            const dmg = p.artillery * 120 * artyBonus * 0.07 * sdt;
+            const dmg = p.artillery * 120 * artyBonus * 0.04 * sdt;
             if (tp.infantry > 0) tp.infantry = Math.max(0, tp.infantry - dmg);
             else if (tp.tanks > 0) tp.tanks = Math.max(0, tp.tanks - dmg / 150);
             else if (tp.artillery > 0) tp.artillery = Math.max(0, tp.artillery - dmg / 120);
@@ -1588,7 +1697,7 @@
             marches.push({
               fromId: target.id, toId: nxtId, owner: m.owner,
               infantry: m.infantry, tanks: m.tanks, artillery: m.artillery, antiAir: m.antiAir, aircraft: m.aircraft, warships: m.warships || 0,
-              isShip: nxtProv.isSea, embarking: 0, embarkTotal: 0, progress: 0, duration: Math.max(2.2, d / 24), nextPath: rest
+              isShip: nxtProv.isSea, embarking: 0, embarkTotal: 0, progress: 0, duration: Math.max(3.5, d / 16), nextPath: rest
             });
           } else {
             if (!target.navalTroops[m.owner]) target.navalTroops[m.owner] = { inf: 0, tanks: 0, arty: 0, aa: 0, warships: 0 };
@@ -1607,45 +1716,36 @@
         const landCount = m.infantry + m.tanks + m.artillery + m.antiAir;
         if (landCount > 0) {
           if (target.owner === m.owner || getRelation(m.owner, target.owner) === 'ally') {
-            if (hasMoreSteps) {
+            if (hasMoreSteps && !isProvinceInCombat(target.id)) {
               const nxtId = m.nextPath[0], rest = m.nextPath.slice(1), nxtProv = provinces[nxtId];
               const enterSea = !target.isSea && nxtProv.isSea;
               const shipLv = nationState[m.owner]?.research.warshipTech || 0;
-              const emb = enterSea ? Math.max(1.5, 4.0 * (1 - shipLv * 0.25)) : 0;
+              const emb = enterSea ? Math.max(2.0, 5.0 * (1 - shipLv * 0.25)) : 0;
               const d = Math.hypot(nxtProv.cx - target.cx, nxtProv.cy - target.cy);
               marches.push({
                 fromId: target.id, toId: nxtId, owner: m.owner,
                 infantry: m.infantry, tanks: m.tanks, artillery: m.artillery, antiAir: m.antiAir, aircraft: 0, warships: 0,
-                isShip: nxtProv.isSea, embarking: emb, embarkTotal: emb, progress: 0, duration: Math.max(2.2, d / 24), nextPath: rest
+                isShip: nxtProv.isSea, embarking: emb, embarkTotal: emb, progress: 0, duration: Math.max(3.5, d / 16), nextPath: rest
               });
             } else {
               target.infantry += m.infantry; target.tanks += m.tanks; target.artillery += m.artillery; target.antiAir += m.antiAir;
             }
           } else if (getRelation(m.owner, target.owner) === 'war') {
             if (target.infantry + target.tanks + target.artillery + target.antiAir === 0) {
-              const prevOwner = target.owner;
-              target.owner = m.owner;
-              target.occupiedTimer = 35; // Neu eroberte Provinz hat 35s Besatzungs-Malus
-              target.queue = [];
-              if (m.owner === playerNation) {
-                const pNat = activeNations.find(n => n.id === prevOwner);
-                pushNotif(`🏳️ Provinz von ${pNat?.name || prevOwner} eingenommen!`, 'good');
-              } else if (prevOwner === playerNation) {
-                const aNat = activeNations.find(n => n.id === m.owner);
-                pushNotif(`⚠️ ${aNat?.name || m.owner} hat eine deiner Provinzen erobert!`, 'war');
-              }
-              if (hasMoreSteps) {
-                const nxtId = m.nextPath[0], rest = m.nextPath.slice(1), nxtProv = provinces[nxtId];
-                const d = Math.hypot(nxtProv.cx - target.cx, nxtProv.cy - target.cy);
-                marches.push({
-                  fromId: target.id, toId: nxtId, owner: m.owner,
-                  infantry: m.infantry, tanks: m.tanks, artillery: m.artillery, antiAir: m.antiAir, aircraft: 0, warships: 0,
-                  isShip: nxtProv.isSea, embarking: 0, embarkTotal: 0, progress: 0, duration: Math.max(2.2, d / 24), nextPath: rest
-                });
+              if (target.captureOwner === m.owner && target.captureUnits) {
+                target.captureUnits.inf += m.infantry;
+                target.captureUnits.tanks += m.tanks;
+                target.captureUnits.arty += m.artillery;
+                target.captureUnits.aa += m.antiAir;
               } else {
-                target.infantry = m.infantry; target.tanks = m.tanks; target.artillery = m.artillery; target.antiAir = m.antiAir;
+                target.captureOwner = m.owner;
+                target.captureProgress = 0.05;
+                target.captureUnits = { inf: m.infantry, tanks: m.tanks, arty: m.artillery, aa: m.antiAir, nextPath: m.nextPath || [] };
               }
             } else {
+              target.captureProgress = 0;
+              target.captureOwner = null;
+              target.captureUnits = null;
               combats.push({
                 fromId: m.fromId, toId: m.toId, attOwner: m.owner,
                 attInf: m.infantry, attTanks: m.tanks, attArty: m.artillery, attAa: m.antiAir,
@@ -1658,7 +1758,7 @@
       }
     }
 
-    // 6. Langsamer Frontlinien-Kampf inkl. Heimat-Verteidigungsbonus für kleine Länder
+    // 6. Langsame Frontlinien-Gefechte
     for (let i = combats.length - 1; i >= 0; i--) {
       const c = combats[i];
       const def = provinces[c.toId];
@@ -1683,8 +1783,8 @@
       const attPower = (c.attInf * attInfMult) + (c.attTanks * 150 * attTankMult * 2.2) + (c.attArty * 90) + (c.attAa * 60);
       const defPower = ((def.infantry * defInfMult) + (def.tanks * 150 * defTankMult * 2.2) + (def.artillery * 90) + (def.antiAir * 60)) * defBonus;
 
-      const dmgToDef = attPower * 0.075 * sdt;
-      const dmgToAtt = defPower * 0.08 * sdt;
+      const dmgToDef = attPower * 0.028 * sdt;
+      const dmgToAtt = defPower * 0.032 * sdt;
 
       if (def.infantry > 0) def.infantry = Math.max(0, def.infantry - dmgToDef);
       else if (def.tanks > 0) def.tanks = Math.max(0, def.tanks - dmgToDef / 150);
@@ -1707,7 +1807,7 @@
           fromId: c.fromId, toId: c.toId, owner: c.attOwner,
           infantry: Math.floor(c.attInf), tanks: Math.floor(c.attTanks), artillery: Math.floor(c.attArty), antiAir: Math.floor(c.attAa),
           aircraft: 0, warships: 0, isShip: false, embarking: 0, embarkTotal: 0,
-          progress: 0, duration: Math.max(2.0, dist / 26), nextPath: c.nextPath || []
+          progress: 0, duration: Math.max(3.2, dist / 18), nextPath: c.nextPath || []
         });
         combats.splice(i, 1);
       } else if (attAlive <= 0) {
@@ -1717,78 +1817,175 @@
       }
     }
 
-    // 7. Smartere KI
+    // 7. Geniale taktische KI + echte Verbündeten-Hilfe
     aiTimer += sdt;
-    if (aiTimer >= diff.aiTrainDelay) {
-      aiTimer -= diff.aiTrainDelay;
+    if (aiTimer >= diff.aiThinkDelay) {
+      aiTimer -= diff.aiThinkDelay;
+      const playerPow = getNationMilitaryPower(playerNation);
+
       activeNations.forEach(n => {
         if (n.id === playerNation) return;
         const st = nationState[n.id];
         const own = provinces.filter(p => !p.isSea && p.owner === n.id);
         if (!own.length) return;
 
-        if (st.activeResearches.length < 2 && st.money >= 240) {
-          if (st.research.inf1 < 2) {
+        // A) Verbündeten-Hilfe: Wenn ein Bündnispartner angegriffen wird, tritt die KI dem Krieg bei!
+        st.allies.forEach(allyId => {
+          const allySt = nationState[allyId];
+          if (!allySt) return;
+          allySt.wars.forEach(enemyId => {
+            if (enemyId !== n.id && !st.wars.has(enemyId) && !st.allies.has(enemyId)) {
+              st.wars.add(enemyId);
+              nationState[enemyId].wars.add(n.id);
+              const nNat = activeNations.find(x => x.id === n.id);
+              const eNat = activeNations.find(x => x.id === enemyId);
+              if (allyId === playerNation) {
+                pushNotif(`🤝 Verbündeter ${nNat?.name || n.id} tritt auf deiner Seite in den Krieg gegen ${eNat?.name || enemyId} ein!`, 'good');
+              }
+            }
+          });
+        });
+
+        // B) Konter-Forschung (baut Flak gegen feindliche Flugzeuge, ansonsten Infanterie/Panzer/Artillerie)
+        const enemyUsesAir = provinces.some(p => p.aircraft > 0 && p.airOwner && st.wars.has(p.airOwner));
+        if (st.activeResearches.length < 2 && st.money >= 220) {
+          if (enemyUsesAir && st.research.aaUnlock === 0 && st.money >= 260) {
+            st.money -= 260;
+            st.activeResearches.push({ key: 'aaUnlock', title: 'Flak', remaining: 14, total: 14 });
+          } else if (st.research.inf1 < 3) {
             st.money -= 180;
-            st.activeResearches.push({ key: 'inf1', title: 'Inf', remaining: 12, total: 12 });
+            st.activeResearches.push({ key: 'inf1', title: 'Inf', remaining: 14, total: 14 });
           } else if (st.research.tankUnlock === 0 && st.money >= 340) {
             st.money -= 340;
-            st.activeResearches.push({ key: 'tankUnlock', title: 'Panzer', remaining: 14, total: 14 });
-          } else if (st.research.warshipTech === 0 && st.money >= 280) {
-            st.money -= 280;
-            st.activeResearches.push({ key: 'warshipTech', title: 'Marine', remaining: 13, total: 13 });
+            st.activeResearches.push({ key: 'tankUnlock', title: 'Panzer', remaining: 16, total: 16 });
+          } else if (st.research.artyUnlock === 0 && st.research.tankUnlock >= 1 && st.money >= 320) {
+            st.money -= 320;
+            st.activeResearches.push({ key: 'artyUnlock', title: 'Artillerie', remaining: 15, total: 15 });
           }
         }
 
-        const borderProvs = own.filter(p => [...p.neighbors].some(nid => !provinces[nid].isSea && provinces[nid].owner !== n.id));
-        const buildTarget = borderProvs.length > 0 && Math.random() < 0.7
-          ? borderProvs[Math.floor(Math.random() * borderProvs.length)]
-          : own[Math.floor(Math.random() * own.length)];
+        // C) Bedrohungen erkennen (Krieg ODER jemand fingiert Casus Belli)
+        const threateningNations = new Set(st.wars);
+        Object.keys(nationState).forEach(otherId => {
+          if (otherId !== n.id && nationState[otherId].casusBelli[n.id]) {
+            threateningNations.add(otherId);
+          }
+        });
 
-        if (st.money >= 220) {
-          if (borderProvs.includes(buildTarget) && buildTarget.defLevel < 4) {
-            buildTarget.defLevel += 1; st.money -= 100 * buildTarget.defLevel;
-          } else if (buildTarget.cityLevel < 4) {
-            buildTarget.cityLevel += 1; st.money -= 120 * (buildTarget.cityLevel - 1);
+        const threatenedBorders = own.filter(p =>
+          [...p.neighbors].some(nid => !provinces[nid].isSea && threateningNations.has(provinces[nid].owner))
+        );
+        const safeInterior = own.filter(p => !threatenedBorders.includes(p) && !isProvinceInCombat(p.id));
+
+        // D) Intelligenter Ausbau: Städte im sicheren Hinterland, Defense an der bedrohten Grenze
+        if (st.money >= 200) {
+          if (threatenedBorders.length > 0 && Math.random() < 0.65) {
+            const bProv = threatenedBorders[Math.floor(Math.random() * threatenedBorders.length)];
+            if (!isProvinceInCombat(bProv.id) && bProv.defLevel < 4) {
+              bProv.defLevel += 1; st.money -= 100 * bProv.defLevel;
+            }
+          } else if (safeInterior.length > 0) {
+            const cProv = safeInterior[Math.floor(Math.random() * safeInterior.length)];
+            if (cProv.cityLevel < 4) {
+              cProv.cityLevel += 1; st.money -= 120 * (cProv.cityLevel - 1);
+            }
           }
         }
 
-        if (st.wars.size > 0) {
-          const enemyBorders = own.filter(p => [...p.neighbors].some(nid => !provinces[nid].isSea && st.wars.has(provinces[nid].owner)));
-          const recruitProv = enemyBorders.length > 0 ? enemyBorders[Math.floor(Math.random() * enemyBorders.length)] : buildTarget;
+        // E) Adaptive Truppenausbildung (inkl. Panzer, Artillerie & Flak)
+        const myPow = getNationMilitaryPower(n.id);
+        const desiredPow = Math.max(4500, playerPow * diff.aiScaleRatio);
+        const recruitPool = (threatenedBorders.length > 0 ? threatenedBorders : own).filter(p => !isProvinceInCombat(p.id) && p.queue.length === 0);
 
-          if (recruitProv.queue.length < 1) {
-            if (st.research.tankUnlock >= 1 && st.money >= 225 && st.manpower >= 300 && Math.random() < 0.4) {
-              recruitProv.queue.push({ inf: 0, tanks: 5, arty: 0, aa: 0, air: 0, warships: 0, remaining: 8, total: 8 });
-              st.money -= 225; st.manpower -= 300;
-            } else {
-              const batch = Math.min(diff.aiMaxTrain, Math.floor(st.manpower));
-              const costM = Math.round((batch / 1000) * 18);
-              if (batch >= 1000 && st.money >= costM) {
-                recruitProv.queue.push({ inf: batch, tanks: 0, arty: 0, aa: 0, air: 0, warships: 0, remaining: 7, total: 7 });
-                st.money -= costM; st.manpower -= batch;
+        if (myPow < desiredPow && recruitPool.length > 0) {
+          const rp = recruitPool[Math.floor(Math.random() * recruitPool.length)];
+          if (enemyUsesAir && st.research.aaUnlock >= 1 && rp.antiAir < 4 && st.money >= 120 && st.manpower >= 160) {
+            rp.queue.push({ inf: 0, tanks: 0, arty: 0, aa: 4, air: 0, warships: 0, remaining: 8, total: 8 });
+            st.money -= 120; st.manpower -= 160;
+          } else if (st.research.tankUnlock >= 1 && st.money >= 180 && st.manpower >= 240 && Math.random() < 0.35) {
+            rp.queue.push({ inf: 0, tanks: 4, arty: 0, aa: 0, air: 0, warships: 0, remaining: 9, total: 9 });
+            st.money -= 180; st.manpower -= 240;
+          } else if (st.research.artyUnlock >= 1 && rp.artillery < 4 && st.money >= 140 && st.manpower >= 200 && Math.random() < 0.3) {
+            rp.queue.push({ inf: 0, tanks: 0, arty: 4, aa: 0, air: 0, warships: 0, remaining: 8, total: 8 });
+            st.money -= 140; st.manpower -= 200;
+          } else {
+            const batch = Math.min(2500, Math.floor(st.manpower));
+            const costM = Math.round((batch / 1000) * 18);
+            if (batch >= 500 && st.money >= costM) {
+              rp.queue.push({ inf: batch, tanks: 0, arty: 0, aa: 0, air: 0, warships: 0, remaining: 8, total: 8 });
+              st.money -= costM; st.manpower -= batch;
+            }
+          }
+        }
+
+        // F) Mobilmachung an bedrohte Grenzen (auch schon bei Casus Belli!)
+        if (threateningNations.size > 0 && threatenedBorders.length > 0) {
+          for (const p of safeInterior) {
+            if (p.infantry + p.tanks * 150 >= 2000) {
+              // Wähle die Grenzprovinz mit den wenigsten eigenen Verteidigern
+              const weakestBorder = [...threatenedBorders].sort((a, b) => (a.infantry + a.tanks * 150) - (b.infantry + b.tanks * 150))[0];
+              const path = findShortestPath(p.id, weakestBorder.id, n.id);
+              if (path.length > 0) {
+                const sendInf = Math.floor(p.infantry * 0.85), sendT = Math.floor(p.tanks * 0.85);
+                p.infantry -= sendInf; p.tanks -= sendT;
+                const nxt = provinces[path[0]];
+                marches.push({
+                  fromId: p.id, toId: nxt.id, owner: n.id,
+                  infantry: sendInf, tanks: sendT, artillery: 0, antiAir: 0, aircraft: 0, warships: 0,
+                  isShip: nxt.isSea, embarking: nxt.isSea ? 4 : 0, embarkTotal: 4, progress: 0, duration: 3.5, nextPath: path.slice(1)
+                });
               }
             }
           }
+        }
 
+        // G) Geniale Flanken-Angriffe im Krieg (greift schwächste/unbewachte Feindprovinzen zuerst an & hilft Verbündeten)
+        if (st.wars.size > 0) {
           for (const p of own) {
-            if (p.infantry + p.tanks * 150 >= 4500) {
-              const enemyNb = [...p.neighbors].map(id => provinces[id]).find(nb => !nb.isSea && st.wars.has(nb.owner));
-              if (enemyNb) {
-                const sendInf = Math.floor(p.infantry * 0.7), sendT = Math.floor(p.tanks * 0.7);
+            if (isProvinceInCombat(p.id)) continue;
+            const myLocalPow = p.infantry + p.tanks * 150;
+            if (myLocalPow < 2500) continue;
+
+            const enemyNeighbors = [...p.neighbors]
+              .map(id => provinces[id])
+              .filter(nb => !nb.isSea && st.wars.has(nb.owner))
+              .sort((a, b) => {
+                const powA = (a.infantry + a.tanks * 150) * (1 + a.defLevel * 0.3);
+                const powB = (b.infantry + b.tanks * 150) * (1 + b.defLevel * 0.3);
+                return powA - powB; // Schwächstes Ziel zuerst!
+              });
+
+            if (enemyNeighbors.length > 0) {
+              const target = enemyNeighbors[0];
+              const targetPow = (target.infantry + target.tanks * 150) * (1 + target.defLevel * 0.25);
+              // Greift nur an, wenn sie tatsächlich überlegen ist oder das Ziel leer ist!
+              if (myLocalPow > targetPow * 1.15 || targetPow === 0) {
+                const sendInf = Math.floor(p.infantry * 0.72), sendT = Math.floor(p.tanks * 0.72);
                 p.infantry -= sendInf; p.tanks -= sendT;
-                combats.push({ fromId: p.id, toId: enemyNb.id, attOwner: n.id, attInf: sendInf, attTanks: sendT, attArty: 0, attAa: 0, nextPath: [] });
-              } else if (enemyBorders.length > 0) {
-                const frontTarget = enemyBorders[Math.floor(Math.random() * enemyBorders.length)];
-                const path = findShortestPath(p.id, frontTarget.id, n.id);
+                if (target.infantry + target.tanks + target.artillery + target.antiAir > 0) {
+                  combats.push({ fromId: p.id, toId: target.id, attOwner: n.id, attInf: sendInf, attTanks: sendT, attArty: 0, attAa: 0, nextPath: [] });
+                } else {
+                  const d = Math.hypot(target.cx - p.cx, target.cy - p.cy);
+                  marches.push({
+                    fromId: p.id, toId: target.id, owner: n.id,
+                    infantry: sendInf, tanks: sendT, artillery: 0, antiAir: 0, aircraft: 0, warships: 0,
+                    isShip: false, embarking: 0, embarkTotal: 0, progress: 0, duration: Math.max(3.5, d / 16), nextPath: []
+                  });
+                }
+              }
+            } else if (st.allies.size > 0 && Math.random() < 0.35) {
+              // Expeditionskorps zur Front eines Verbündeten schicken!
+              const allyFront = provinces.find(ap => !ap.isSea && st.allies.has(ap.owner) && [...ap.neighbors].some(nid => st.wars.has(provinces[nid].owner)));
+              if (allyFront) {
+                const path = findShortestPath(p.id, allyFront.id, n.id);
                 if (path.length > 0) {
-                  const sendInf = Math.floor(p.infantry * 0.8), sendT = Math.floor(p.tanks * 0.8);
+                  const sendInf = Math.floor(p.infantry * 0.6), sendT = Math.floor(p.tanks * 0.6);
                   p.infantry -= sendInf; p.tanks -= sendT;
                   const nxt = provinces[path[0]];
                   marches.push({
                     fromId: p.id, toId: nxt.id, owner: n.id,
                     infantry: sendInf, tanks: sendT, artillery: 0, antiAir: 0, aircraft: 0, warships: 0,
-                    isShip: nxt.isSea, embarking: nxt.isSea ? 3 : 0, embarkTotal: 3, progress: 0, duration: 2.5, nextPath: path.slice(1)
+                    isShip: nxt.isSea, embarking: nxt.isSea ? 4 : 0, embarkTotal: 4, progress: 0, duration: 3.5, nextPath: path.slice(1)
                   });
                 }
               }
@@ -1801,56 +1998,121 @@
     if (selectedProv) updateBottomPanel();
   }
 
-  // Vektor-Sprites
-  function drawSoldierSprite(x, y, color, count) {
+  // Kontrastreiche, animierte Vektor-Sprites
+  function drawSoldierSprite(x, y, color, count, isMoving = false) {
     const squads = count >= 40000 ? 3 : count >= 10000 ? 2 : 1;
+    const stride = isMoving ? Math.sin(animTime * 10) * 2.5 : 0;
+
     for (let s = 0; s < squads; s++) {
-      const ox = x + (s - (squads - 1) / 2) * 10;
+      const ox = x + (s - (squads - 1) / 2) * 11;
       const oy = y + (s % 2) * 2;
-      ctx.fillStyle = color; ctx.fillRect(ox - 3.5, oy - 2, 7, 9);
-      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(ox, oy - 5, 3.8, Math.PI, 0); ctx.fill();
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(ox + 2, oy + 3); ctx.lineTo(ox + 7, oy - 5); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+      ctx.beginPath(); ctx.ellipse(ox, oy + 9, 6, 3, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(ox - 1.5, oy + 4); ctx.lineTo(ox - 2 - stride, oy + 9);
+      ctx.moveTo(ox + 1.5, oy + 4); ctx.lineTo(ox + 2 + stride, oy + 9);
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(ox - 4, oy - 3, 8, 8);
+      ctx.strokeRect(ox - 4, oy - 3, 8, 8);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(ox, oy - 6, 4.2, Math.PI, 0); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(ox + 2, oy + 3); ctx.lineTo(ox + 8, oy - 6); ctx.stroke();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(ox + 2, oy + 3); ctx.lineTo(ox + 8, oy - 6); ctx.stroke();
     }
   }
 
-  function drawTankSprite(x, y, color) {
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(x - 11, y + 1, 22, 5);
-    ctx.fillStyle = color; ctx.fillRect(x - 10, y - 3, 20, 5);
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(x - 5, y - 7, 10, 4);
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(x + 4, y - 5); ctx.lineTo(x + 15, y - 5); ctx.stroke();
+  function drawTankSprite(x, y, color, isMoving = false) {
+    const rumble = isMoving ? Math.sin(animTime * 18) * 0.8 : 0;
+    const py = y + rumble;
+
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(x - 13, py, 26, 7);
+    ctx.fillStyle = '#64748b';
+    const wheelShift = isMoving ? (animTime * 12) % 6 : 0;
+    for (let wx = -10 + wheelShift; wx <= 10; wx += 6) {
+      ctx.fillRect(x + wx - 1, py + 2, 2.5, 3);
+    }
+
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 1.3;
+    ctx.fillRect(x - 11, py - 4, 22, 5);
+    ctx.strokeRect(x - 11, py - 4, 22, 5);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#020617';
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(x - 5, py - 8, 10, 4.5);
+    ctx.strokeRect(x - 5, py - 8, 10, 4.5);
+
+    ctx.strokeStyle = '#020617';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(x + 5, py - 6); ctx.lineTo(x + 17, py - 6); ctx.stroke();
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x + 5, py - 6); ctx.lineTo(x + 17, py - 6); ctx.stroke();
   }
 
-  function drawShipSprite(x, y, color, isWarship = false) {
+  function drawShipSprite(x, y, color, isWarship = false, isMoving = false) {
+    const bob = Math.sin(animTime * 4) * 1.2;
+    const py = y + bob;
+
+    if (isMoving) {
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+      ctx.lineWidth = 1.5;
+      const wOff = (animTime * 14) % 8;
+      ctx.beginPath();
+      ctx.moveTo(x - 16 - wOff, py + 5); ctx.lineTo(x - 22 - wOff, py + 8);
+      ctx.moveTo(x - 16 - wOff, py + 2); ctx.lineTo(x - 22 - wOff, py - 1);
+      ctx.stroke();
+    }
+
     ctx.fillStyle = color;
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(x - 15, y); ctx.lineTo(x + 15, y); ctx.lineTo(x + 10, y + 7); ctx.lineTo(x - 10, y + 7);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(x - 5, y - 6, 10, 6);
+    ctx.moveTo(x - 16, py); ctx.lineTo(x + 16, py); ctx.lineTo(x + 11, py + 8); ctx.lineTo(x - 11, py + 8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(x - 6, py - 6, 12, 6);
     if (isWarship) {
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(x + 4, y - 3); ctx.lineTo(x + 15, y - 6); ctx.stroke();
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x + 4, py - 3); ctx.lineTo(x + 16, py - 7); ctx.stroke();
     }
   }
 
   function drawPlaneSprite(x, y, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(x, y - 10); ctx.lineTo(x + 13, y + 2); ctx.lineTo(x + 3, y + 2);
-    ctx.lineTo(x + 6, y + 8); ctx.lineTo(x - 6, y + 8); ctx.lineTo(x - 3, y + 2);
-    ctx.lineTo(x - 13, y + 2);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
-  }
+    const hover = Math.sin(animTime * 5) * 2.5;
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.5)';
+    ctx.beginPath(); ctx.ellipse(x + 4, y + 14, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
 
-  function formatNum(n) {
-    n = Math.floor(n);
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return Math.floor(n / 1000) + 'k';
-    return String(n);
+    const py = y + hover;
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x, py - 11); ctx.lineTo(x + 14, py + 2); ctx.lineTo(x + 3, py + 2);
+    ctx.lineTo(x + 6, py + 9); ctx.lineTo(x - 6, py + 9); ctx.lineTo(x - 3, py + 2);
+    ctx.lineTo(x - 14, py + 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
   }
 
   function render() {
@@ -1936,9 +2198,9 @@
           const ws = Math.floor(nt.warships || 0);
           const tot = (nt.inf || 0) + (nt.tanks || 0) * 150 + (nt.arty || 0) * 120 + (nt.aa || 0) * 100;
           if (ws > 0 || tot > 0) {
-            drawShipSprite(p.cx, p.cy, nationColor[nid] || '#38bdf8', ws > 0);
-            const label = ws > 0 && tot > 0 ? `🚢${ws} | ⚓${formatNum(tot)}` : ws > 0 ? `🚢 ${ws} Kriegsschiff` : `⚓ ${formatNum(tot)}`;
-            drawBadge(p.cx, p.cy + 16, label, ws > 0 ? '#075985' : 'rgba(15, 23, 42, 0.9)');
+            drawShipSprite(p.cx, p.cy, nationColor[nid] || '#38bdf8', ws > 0, false);
+            const label = ws > 0 && tot > 0 ? `🚢${ws} | ⚓${formatExactNumber(tot)}` : ws > 0 ? `🚢 ${ws} Kriegsschiff` : `⚓ ${formatExactNumber(tot)}`;
+            drawBadge(p.cx, p.cy + 17, label, ws > 0 ? '#075985' : 'rgba(15, 23, 42, 0.92)');
           }
         });
         return;
@@ -1950,12 +2212,18 @@
       if (p.defLevel > 0) headerTags.push(`🛡️${p.defLevel}`);
       if (p.occupiedTimer > 0) headerTags.push('🏴');
 
-      ctx.fillStyle = p.isCapital ? '#fde047' : 'rgba(248, 250, 252, 0.88)';
+      ctx.fillStyle = p.isCapital ? '#fde047' : 'rgba(248, 250, 252, 0.92)';
       ctx.font = 'bold 9.5px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(headerTags.join(' '), p.cx, p.cy - 15);
 
-      if (p.queue.length > 0) {
+      if (p.captureProgress > 0 && p.captureOwner) {
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.fillRect(p.cx - 22, p.cy - 30, 44, 6);
+        ctx.fillStyle = nationColor[p.captureOwner] || '#f59e0b';
+        ctx.fillRect(p.cx - 21, p.cy - 29, 42 * p.captureProgress, 4);
+        drawBadge(p.cx, p.cy + 18, `🏴 Besetze ${Math.round(p.captureProgress * 100)}%`, '#92400e');
+      } else if (p.queue.length > 0) {
         const q = p.queue[0];
         const pct = 1 - (q.remaining / q.total);
         ctx.fillStyle = 'rgba(15,23,42,0.9)';
@@ -1967,15 +2235,15 @@
       const col = nationColor[p.owner] || '#fff';
       const hasGround = p.infantry + p.tanks + p.artillery + p.antiAir > 0;
       if (hasGround) {
-        if (p.tanks > 0) drawTankSprite(p.cx + 12, p.cy + 1, col);
-        if (p.infantry > 0 || p.artillery > 0 || p.antiAir > 0) drawSoldierSprite(p.cx - (p.tanks > 0 ? 10 : 0), p.cy, col, p.infantry);
+        if (p.tanks > 0) drawTankSprite(p.cx + 12, p.cy + 1, col, false);
+        if (p.infantry > 0 || p.artillery > 0 || p.antiAir > 0) drawSoldierSprite(p.cx - (p.tanks > 0 ? 11 : 0), p.cy, col, p.infantry, false);
 
         const parts = [];
-        if (p.infantry > 0) parts.push(formatNum(p.infantry));
+        if (p.infantry > 0) parts.push(formatExactNumber(p.infantry));
         if (p.tanks > 0) parts.push(`${Math.floor(p.tanks)}P`);
         if (p.artillery > 0) parts.push(`${Math.floor(p.artillery)}💥`);
         if (p.antiAir > 0) parts.push(`${Math.floor(p.antiAir)}📡`);
-        drawBadge(p.cx, p.cy + 18, parts.join('|'));
+        drawBadge(p.cx, p.cy + 19, parts.join(' | '));
       }
 
       if (p.aircraft > 0 && p.airOwner) {
@@ -1998,17 +2266,21 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
+      const col = nationColor[m.owner] || '#38bdf8';
       if (m.embarking > 0) {
-        drawShipSprite(a.cx, a.cy - 6, nationColor[m.owner], false);
-        drawBadge(a.cx, a.cy + 15, `⚓ Schiff (${m.embarking.toFixed(1)}s)`, '#0369a1');
+        drawShipSprite(a.cx, a.cy - 6, col, false, false);
+        drawBadge(a.cx, a.cy + 16, `⚓ Schiff (${m.embarking.toFixed(1)}s)`, '#0369a1');
       } else if (m.aircraft > 0 && m.infantry + m.tanks + m.artillery + m.antiAir + (m.warships || 0) === 0) {
-        drawPlaneSprite(cx, cy - 6, nationColor[m.owner]);
+        drawPlaneSprite(cx, cy - 6, col);
+        drawBadge(cx, cy + 14, `✈️ ${Math.floor(m.aircraft)}`, '#0369a1');
       } else if (m.isShip) {
-        drawShipSprite(cx, cy - 4, nationColor[m.owner], (m.warships || 0) > 0);
-        drawBadge(cx, cy + 14, `${(m.warships || 0) > 0 ? '🚢' : '⚓'} ${Math.ceil((1 - m.progress) * m.duration)}s`);
+        drawShipSprite(cx, cy - 4, col, (m.warships || 0) > 0, true);
+        drawBadge(cx, cy + 15, `${(m.warships || 0) > 0 ? '🚢' : '⚓'} ${Math.ceil((1 - m.progress) * m.duration)}s`);
       } else {
-        drawSoldierSprite(cx, cy - 4, nationColor[m.owner], m.infantry);
-        drawBadge(cx, cy + 14, `${Math.ceil((1 - m.progress) * m.duration)}s`);
+        if (m.tanks > 0) drawTankSprite(cx + 10, cy - 3, col, true);
+        if (m.infantry > 0 || m.artillery > 0 || m.antiAir > 0) drawSoldierSprite(cx - (m.tanks > 0 ? 10 : 0), cy - 4, col, m.infantry, true);
+        const totTxt = m.infantry > 0 ? formatExactNumber(m.infantry) : `${Math.floor(m.tanks)}P`;
+        drawBadge(cx, cy + 15, `${totTxt} (${Math.ceil((1 - m.progress) * m.duration)}s)`);
       }
     });
 
@@ -2020,24 +2292,28 @@
       ctx.beginPath(); ctx.moveTo(a.cx, a.cy); ctx.lineTo(b.cx, b.cy); ctx.stroke();
       const attTot = c.attInf + c.attTanks * 150 + c.attArty * 120 + c.attAa * 100;
       const defTot = b.infantry + b.tanks * 150 + b.artillery * 120 + b.antiAir * 100;
-      drawBadge(fx, fy, `⚔️ ${formatNum(attTot)} vs ${formatNum(defTot)}`, '#991b1b');
+      drawBadge(fx, fy, `⚔️ ${formatExactNumber(attTot)} vs ${formatExactNumber(defTot)}`, '#991b1b');
     });
 
     ctx.restore();
   }
 
-  function drawBadge(x, y, text, bg = 'rgba(15, 23, 42, 0.9)') {
+  function drawBadge(x, y, text, bg = 'rgba(15, 23, 42, 0.92)') {
     ctx.font = 'bold 10px sans-serif';
     const w = ctx.measureText(text).width + 10;
     ctx.fillStyle = bg;
     ctx.beginPath();
     ctx.roundRect(x - w / 2, y - 8, w, 15, 5);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
     ctx.fillStyle = '#f8fafc';
     ctx.textAlign = 'center';
     ctx.fillText(text, x, y + 3);
   }
 
+  // Stabilisiertes Bottom-Panel mit Bündnis-Verlassen & Hilfe-Anfordern
   function updateBottomPanel() {
     const panel = document.getElementById('hud-bottom');
     const foreignDipPanel = document.getElementById('foreignDipPanel');
@@ -2050,7 +2326,7 @@
       document.getElementById('selTitle').textContent = '🌊 See-Provinz (Bewegungszone)';
       document.getElementById('selTitle').style.color = '#38bdf8';
       document.getElementById('selStats').textContent = nt
-        ? `Eigene Flotte: ${Math.floor(nt.warships || 0)} Kriegsschiffe | ${formatNum(nt.inf)} Männer | ${nt.tanks} Panzer`
+        ? `Eigene Flotte: ${Math.floor(nt.warships || 0)} Kriegsschiffe | ${formatExactNumber(nt.inf)} Männer | ${nt.tanks} Panzer`
         : 'Nicht eroberbar – Truppen & Kriegsschiffe können darüber fahren';
       document.getElementById('queueStatus').textContent = '';
       document.getElementById('ownActions').style.display = nt ? 'flex' : 'none';
@@ -2070,20 +2346,24 @@
     document.getElementById('selTitle').textContent = `${nat.name} ${selectedProv.isCapital ? '★ Hauptstadt' : 'Provinz'}${relText}`;
     document.getElementById('selTitle').style.color = nat.color;
     document.getElementById('selStats').textContent =
-      `Männer: ${formatNum(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)} | Art.: ${Math.floor(selectedProv.artillery)} | Flak: ${Math.floor(selectedProv.antiAir)} | Flugz.: ${Math.floor(selectedProv.aircraft)} | 🏙️ Lv.${selectedProv.cityLevel} | 🛡️ Lv.${selectedProv.defLevel}${occText}`;
+      `Männer: ${formatExactNumber(selectedProv.infantry)} | Panzer: ${Math.floor(selectedProv.tanks)} | Art.: ${Math.floor(selectedProv.artillery)} | Flak: ${Math.floor(selectedProv.antiAir)} | Flugz.: ${Math.floor(selectedProv.aircraft)} | 🏙️ Lv.${selectedProv.cityLevel} | 🛡️ Lv.${selectedProv.defLevel}${occText}`;
 
     const qEl = document.getElementById('queueStatus');
-    qEl.textContent = selectedProv.queue.length > 0
-      ? `⏳ Ausbildung läuft (${selectedProv.queue[0].remaining.toFixed(1)}s) | Warteschlange: ${selectedProv.queue.length}`
-      : '';
+    const inCombat = isProvinceInCombat(selectedProv.id);
+    if (inCombat) {
+      qEl.textContent = '⚔️ Provinz im Gefecht / Besetzung – Ausbildung & Truppenabzug gesperrt!';
+    } else if (selectedProv.queue.length > 0) {
+      qEl.textContent = `⏳ Ausbildung läuft (${selectedProv.queue[0].remaining.toFixed(1)}s) | Warteschlange: ${selectedProv.queue.length}`;
+    } else {
+      qEl.textContent = '';
+    }
 
+    // Stabile Diplomatie-Buttons für fremde Nationen
     if (targetOwner !== playerNation) {
       foreignDipPanel.style.display = 'flex';
       const st = nationState[playerNation];
       const cbObj = st.casusBelli[targetOwner];
       const cbBox = document.getElementById('cbProgressBox');
-      const btnRow = document.getElementById('foreignDipButtons');
-      btnRow.innerHTML = '';
 
       if (cbObj && cbObj.remaining > 0) {
         cbBox.style.display = 'flex';
@@ -2095,73 +2375,30 @@
         cbBox.style.display = 'none';
       }
 
-      if (rel === 'neutral') {
-        if (!cbObj) {
-          const cbBtn = document.createElement('button');
-          cbBtn.className = 'act-btn';
-          cbBtn.style.background = '#d97706';
-          cbBtn.textContent = `📜 Casus Belli gegen ${nat.name} fingieren (40🏛️ | 10s)`;
-          cbBtn.disabled = st.pp < 40;
-          cbBtn.onclick = () => {
-            if (st.pp >= 40) {
-              st.pp -= 40;
-              st.casusBelli[targetOwner] = { remaining: 10, total: 10 };
-              pushNotif(`📜 Casus Belli gegen ${nat.name} wird fingiert...`, 'info');
-              updateBottomPanel();
-            }
-          };
-          btnRow.appendChild(cbBtn);
-        } else if (cbObj.remaining === 0) {
-          const warBtn = document.createElement('button');
-          warBtn.className = 'act-btn';
-          warBtn.style.background = '#dc2626';
-          warBtn.textContent = `⚔️ ${nat.name} den Krieg erklären (15🏛️)`;
-          warBtn.disabled = st.pp < 15;
-          warBtn.onclick = () => {
-            if (st.pp >= 15) {
-              st.pp -= 15;
-              delete st.casusBelli[targetOwner];
-              st.wars.add(targetOwner);
-              nationState[targetOwner].wars.add(playerNation);
-              pushNotif(`⚔️ Krieg gegen ${nat.name} erklärt!`, 'war');
-              updateBottomPanel();
-            }
-          };
-          btnRow.appendChild(warBtn);
-        }
+      const cbBtn = document.getElementById('directCbBtn');
+      const warBtn = document.getElementById('directWarBtn');
+      const allyBtn = document.getElementById('directAllyBtn');
+      const peaceBtn = document.getElementById('directPeaceBtn');
+      const callAllyBtn = document.getElementById('directCallAllyBtn');
+      const leaveAllyBtn = document.getElementById('directLeaveAllyBtn');
 
-        const allyBtn = document.createElement('button');
-        allyBtn.className = 'act-btn';
-        allyBtn.style.background = '#0284c7';
-        allyBtn.textContent = `🤝 Bündnis anbieten (60🏛️)`;
-        allyBtn.disabled = st.pp < 60;
-        allyBtn.onclick = () => {
-          if (st.pp >= 60) {
-            st.pp -= 60;
-            st.allies.add(targetOwner);
-            nationState[targetOwner].allies.add(playerNation);
-            pushNotif(`🤝 Militärbündnis mit ${nat.name} geschlossen!`, 'good');
-            updateBottomPanel();
-          }
-        };
-        btnRow.appendChild(allyBtn);
-      } else if (rel === 'war') {
-        const peaceBtn = document.createElement('button');
-        peaceBtn.className = 'act-btn';
-        peaceBtn.style.background = '#16a34a';
-        peaceBtn.textContent = `🏳️ Frieden mit ${nat.name} schließen (50🏛️)`;
-        peaceBtn.disabled = st.pp < 50;
-        peaceBtn.onclick = () => {
-          if (st.pp >= 50) {
-            st.pp -= 50;
-            st.wars.delete(targetOwner);
-            nationState[targetOwner].wars.delete(playerNation);
-            pushNotif(`🏳️ Frieden mit ${nat.name} geschlossen.`, 'info');
-            updateBottomPanel();
-          }
-        };
-        btnRow.appendChild(peaceBtn);
-      }
+      cbBtn.style.display = (rel === 'neutral' && !cbObj) ? 'inline-block' : 'none';
+      cbBtn.disabled = st.pp < 40;
+
+      warBtn.style.display = (rel === 'neutral' && cbObj && cbObj.remaining === 0) ? 'inline-block' : 'none';
+      warBtn.disabled = st.pp < 15;
+
+      allyBtn.style.display = (rel === 'neutral') ? 'inline-block' : 'none';
+      allyBtn.disabled = st.pp < 60;
+
+      peaceBtn.style.display = (rel === 'war') ? 'inline-block' : 'none';
+      peaceBtn.disabled = st.pp < 50;
+
+      callAllyBtn.style.display = (rel === 'ally' && st.wars.size > 0) ? 'inline-block' : 'none';
+      callAllyBtn.disabled = st.pp < 30;
+
+      leaveAllyBtn.style.display = (rel === 'ally') ? 'inline-block' : 'none';
+      leaveAllyBtn.disabled = st.pp < 25;
     }
 
     const isOwn = selectedProv.owner === playerNation || selectedProv.airOwner === playerNation;
@@ -2185,14 +2422,107 @@
       const smallDiscount = ownCount <= 8 ? 0.75 : 1.0;
       const cityCost = Math.round(120 * selectedProv.cityLevel * smallDiscount);
       const defCost = Math.round(100 * (selectedProv.defLevel + 1) * smallDiscount);
+
+      document.getElementById('openArmyMenuBtn').disabled = inCombat;
+
       const cityBtn = document.getElementById('upgCity');
       cityBtn.textContent = selectedProv.cityLevel >= 5 ? '🏙️ Stadt Max' : `🏙️ Stadt +1 (${cityCost}💰)`;
-      cityBtn.disabled = selectedProv.cityLevel >= 5 || st.money < cityCost;
+      cityBtn.disabled = inCombat || selectedProv.cityLevel >= 5 || st.money < cityCost;
+
       const defBtn = document.getElementById('upgDef');
       defBtn.textContent = selectedProv.defLevel >= 5 ? '🛡️ Defense Max' : `🛡️ Defense +1 (${defCost}💰)`;
-      defBtn.disabled = selectedProv.defLevel >= 5 || st.money < defCost;
+      defBtn.disabled = inCombat || selectedProv.defLevel >= 5 || st.money < defCost;
     }
   }
+
+  // Direkte Diplomatie-Button-Handler (einmalig gebunden -> sofortige Reaktion!)
+  document.getElementById('directCbBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 40 || st.casusBelli[tId]) return;
+    st.pp -= 40;
+    st.casusBelli[tId] = { remaining: 12, total: 12 };
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`📜 Casus Belli gegen ${nat?.name || tId} wird fingiert...`, 'info');
+    updateBottomPanel();
+  };
+
+  document.getElementById('directWarBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 15 || !st.casusBelli[tId] || st.casusBelli[tId].remaining > 0) return;
+    st.pp -= 15;
+    delete st.casusBelli[tId];
+    st.wars.add(tId);
+    nationState[tId].wars.add(playerNation);
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`⚔️ Krieg gegen ${nat?.name || tId} erklärt!`, 'war');
+    updateBottomPanel();
+  };
+
+  document.getElementById('directAllyBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 60) return;
+    const res = evaluateAllianceOffer(playerNation, tId);
+    if (!res.accept) {
+      st.pp -= 15; // Kleiner Diplomatie-Verlust bei Ablehnung
+      pushNotif(`❌ ${res.reason}`, 'warn');
+      updateBottomPanel();
+      return;
+    }
+    st.pp -= 60;
+    st.allies.add(tId);
+    nationState[tId].allies.add(playerNation);
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`🤝 Bündnis mit ${nat?.name || tId} geschlossen!`, 'good');
+    updateBottomPanel();
+  };
+
+  document.getElementById('directPeaceBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 50) return;
+    st.pp -= 50;
+    st.wars.delete(tId);
+    nationState[tId].wars.delete(playerNation);
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`🏳️ Frieden mit ${nat?.name || tId} geschlossen.`, 'info');
+    updateBottomPanel();
+  };
+
+  document.getElementById('directCallAllyBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 30 || !st.allies.has(tId) || st.wars.size === 0) return;
+    st.pp -= 30;
+    st.wars.forEach(wId => {
+      if (wId !== tId && !nationState[tId].allies.has(wId)) {
+        nationState[tId].wars.add(wId);
+        nationState[wId].wars.add(tId);
+      }
+    });
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`🆘 ${nat?.name || tId} mobilisiert Truppen zu deiner Unterstützung!`, 'good');
+    updateBottomPanel();
+  };
+
+  document.getElementById('directLeaveAllyBtn').onclick = () => {
+    if (!selectedProv || selectedProv.isSea || selectedProv.owner === playerNation) return;
+    const tId = selectedProv.owner;
+    const st = nationState[playerNation];
+    if (st.pp < 25 || !st.allies.has(tId)) return;
+    st.pp -= 25;
+    leaveAlliance(playerNation, tId);
+    const nat = activeNations.find(n => n.id === tId);
+    pushNotif(`💔 Bündnis mit ${nat?.name || tId} aufgelöst.`, 'warn');
+    updateBottomPanel();
+  };
 
   document.getElementById('stopArmyBtn').onclick = () => stopMovementsFrom(selectedProv);
 
@@ -2231,452 +2561,13 @@
         if (!cbObj) {
           const cbBtn = document.createElement('button');
           cbBtn.className = 'dip-btn'; cbBtn.style.background = '#d97706';
-          cbBtn.textContent = '📜 Casus Belli (40🏛️ | 10s)';
+          cbBtn.textContent = '📜 Casus Belli (40🏛️ | 12s)';
           cbBtn.disabled = st.pp < 40;
-          cbBtn.onclick = () => { if (st.pp >= 40) { st.pp -= 40; st.casusBelli[n.id] = { remaining: 10, total: 10 }; renderDiplomacy(); } };
+          cbBtn.onclick = () => { if (st.pp >= 40) { st.pp -= 40; st.casusBelli[n.id] = { remaining: 12, total: 12 }; renderDiplomacy(); } };
           actDiv.appendChild(cbBtn);
         } else if (hasCB) {
           const warBtn = document.createElement('button');
           warBtn.className = 'dip-btn'; warBtn.style.background = '#dc2626';
           warBtn.textContent = '⚔️ Krieg erklären (15🏛️)';
           warBtn.disabled = st.pp < 15;
-          warBtn.onclick = () => {
-            if (st.pp >= 15) {
-              st.pp -= 15; delete st.casusBelli[n.id];
-              st.wars.add(n.id); nationState[n.id].wars.add(playerNation);
-              pushNotif(`⚔️ Krieg gegen ${n.name} erklärt!`, 'war');
-              renderDiplomacy();
-            }
-          };
-          actDiv.appendChild(warBtn);
-        }
-
-        const allyBtn = document.createElement('button');
-        allyBtn.className = 'dip-btn'; allyBtn.style.background = '#0284c7';
-        allyBtn.textContent = '🤝 Bündnis (60🏛️)';
-        allyBtn.disabled = st.pp < 60;
-        allyBtn.onclick = () => {
-          if (st.pp >= 60) {
-            st.pp -= 60; st.allies.add(n.id); nationState[n.id].allies.add(playerNation);
-            pushNotif(`🤝 Militärbündnis mit ${n.name} geschlossen!`, 'good');
-            renderDiplomacy();
-          }
-        };
-        actDiv.appendChild(allyBtn);
-      } else if (rel === 'war') {
-        const peaceBtn = document.createElement('button');
-        peaceBtn.className = 'dip-btn'; peaceBtn.style.background = '#16a34a';
-        peaceBtn.textContent = '🏳️ Frieden (50🏛️)';
-        peaceBtn.disabled = st.pp < 50;
-        peaceBtn.onclick = () => {
-          if (st.pp >= 50) {
-            st.pp -= 50; st.wars.delete(n.id); nationState[n.id].wars.delete(playerNation);
-            pushNotif(`🏳️ Frieden mit ${n.name} geschlossen.`, 'info');
-            renderDiplomacy();
-          }
-        };
-        actDiv.appendChild(peaceBtn);
-      }
-      list.appendChild(row);
-    });
-  }
-
-  document.getElementById('openDipBtn').onclick = () => { renderDiplomacy(); dipModal.style.display = 'flex'; };
-  document.getElementById('closeDipBtn').onclick = () => { dipModal.style.display = 'none'; };
-  dipModal.addEventListener('pointerdown', e => { if (e.target === dipModal) dipModal.style.display = 'none'; });
-
-  // Armee-Ausbildungs-Menü
-  const armyModal = document.getElementById('armyModal');
-  function refreshArmyModal() {
-    if (!selectedProv || selectedProv.owner !== playerNation) return;
-    const st = nationState[playerNation];
-    const tMult = Math.max(0.5, 1 - (st.research.trainFast || 0) * 0.08);
-
-    const infPowerPct = 100 + (st.research.inf1 || 0) * 8 + (st.research.inf2 || 0) * 10 + (st.research.inf3 || 0) * 12;
-    const tankPowerPct = 100 + (st.research.tankHeavy || 0) * 12;
-    const tankEquivMen = Math.round(150 * (tankPowerPct / 100) * 2.2);
-    const airEquivMen = Math.round(180 * (1 + (st.research.airAdv || 0) * 0.15));
-
-    document.getElementById('infStrengthRatio').textContent = `1 Mann = ${(infPowerPct / 100).toFixed(2)} Stärke (${infPowerPct}%)`;
-    document.getElementById('tankStrengthRatio').textContent = `1 Panzer = ${tankEquivMen} Männer Kampfkraft`;
-    document.getElementById('airStrengthRatio').textContent = `1 Flugzeug = ${airEquivMen} Männer Luftschaden`;
-
-    const infAmt = Math.max(100, Math.floor(Number(document.getElementById('infInput').value) || 0));
-    const infMoney = Math.max(2, Math.round((infAmt / 1000) * 18));
-    const infTime = Math.max(2.0, +((2.5 + (infAmt / 1000) * 0.7) * tMult).toFixed(1));
-    document.getElementById('infCostPreview').textContent = `Kosten: ${infMoney} 💰 | ${formatNum(infAmt)} 👥 | ⏱️ ${infTime}s`;
-    document.getElementById('confirmInfBtn').disabled = st.money < infMoney || st.manpower < infAmt;
-
-    const tankOk = (st.research.tankUnlock || 0) >= 1;
-    const tankAmt = Math.max(1, Math.floor(Number(document.getElementById('tankInput').value) || 0));
-    const tankMoney = tankAmt * 45, tankMp = tankAmt * 60;
-    const tankTime = Math.max(3.5, +((6.0 + tankAmt * 0.75) * tMult).toFixed(1));
-    document.getElementById('tankLockInfo').textContent = tankOk ? '' : '🔒 Im Research Tree unter "Panzer-Prototyp" freischalten';
-    document.getElementById('tankCostPreview').textContent = `Kosten: ${tankMoney} 💰 | ${formatNum(tankMp)} 👥 | ⏱️ ${tankTime}s`;
-    document.getElementById('confirmTankBtn').disabled = !tankOk || st.money < tankMoney || st.manpower < tankMp;
-
-    const shipOk = (st.research.warshipTech || 0) >= 1;
-    const coastalOk = isCoastalProvince(selectedProv);
-    const shipAmt = Math.max(1, Math.floor(Number(document.getElementById('shipInput').value) || 0));
-    const shipMoney = shipAmt * 80, shipMp = shipAmt * 60;
-    const shipTime = Math.max(4.0, +((7.0 + shipAmt * 1.2) * tMult).toFixed(1));
-    document.getElementById('shipLockInfo').textContent = !shipOk
-      ? '🔒 Im Research Tree unter "Kriegsschiffe" freischalten'
-      : !coastalOk ? '⚠️ Nur in Küstenprovinzen (direkt am Meer) baubar!' : '';
-    document.getElementById('shipCostPreview').textContent = `Kosten: ${shipMoney} 💰 | ${formatNum(shipMp)} 👥 | ⏱️ ${shipTime}s`;
-    document.getElementById('confirmShipBtn').disabled = !shipOk || !coastalOk || st.money < shipMoney || st.manpower < shipMp;
-
-    const artyOk = (st.research.artyUnlock || 0) >= 1;
-    const artyAmt = Math.max(1, Math.floor(Number(document.getElementById('artyInput').value) || 0));
-    const artyMoney = artyAmt * 35, artyMp = artyAmt * 50;
-    const artyTime = Math.max(3.0, +((5.0 + artyAmt * 0.65) * tMult).toFixed(1));
-    document.getElementById('artyLockInfo').textContent = artyOk ? '' : '🔒 Im Research Tree unter "Feldartillerie" freischalten';
-    document.getElementById('artyCostPreview').textContent = `Kosten: ${artyMoney} 💰 | ${formatNum(artyMp)} 👥 | ⏱️ ${artyTime}s`;
-    document.getElementById('confirmArtyBtn').disabled = !artyOk || st.money < artyMoney || st.manpower < artyMp;
-
-    const aaOk = (st.research.aaUnlock || 0) >= 1;
-    const aaAmt = Math.max(1, Math.floor(Number(document.getElementById('aaInput').value) || 0));
-    const aaMoney = aaAmt * 30, aaMp = aaAmt * 40;
-    const aaTime = Math.max(3.0, +((4.5 + aaAmt * 0.6) * tMult).toFixed(1));
-    document.getElementById('aaLockInfo').textContent = aaOk ? '' : '🔒 Im Research Tree unter "Flak-Geschütze" freischalten';
-    document.getElementById('aaCostPreview').textContent = `Kosten: ${aaMoney} 💰 | ${formatNum(aaMp)} 👥 | ⏱️ ${aaTime}s`;
-    document.getElementById('confirmAaBtn').disabled = !aaOk || st.money < aaMoney || st.manpower < aaMp;
-
-    const airOk = (st.research.airUnlock || 0) >= 1;
-    const airAmt = Math.max(1, Math.floor(Number(document.getElementById('airInput').value) || 0));
-    const airMoney = airAmt * 55, airMp = airAmt * 30;
-    const airTime = Math.max(4.0, +((6.5 + airAmt * 0.8) * tMult).toFixed(1));
-    document.getElementById('airLockInfo').textContent = airOk ? '' : '🔒 Im Research Tree unter "Jagdbomber" freischalten';
-    document.getElementById('airCostPreview').textContent = `Kosten: ${airMoney} 💰 | ${formatNum(airMp)} 👥 | ⏱️ ${airTime}s`;
-    document.getElementById('confirmAirBtn').disabled = !airOk || st.money < airMoney || st.manpower < airMp;
-  }
-
-  document.getElementById('openArmyMenuBtn').onclick = () => { refreshArmyModal(); armyModal.style.display = 'flex'; };
-  document.getElementById('closeArmyMenuBtn').onclick = () => { armyModal.style.display = 'none'; };
-  armyModal.addEventListener('pointerdown', e => { if (e.target === armyModal) armyModal.style.display = 'none'; });
-
-  ['infInput', 'tankInput', 'shipInput', 'artyInput', 'aaInput', 'airInput'].forEach(id => {
-    document.getElementById(id).oninput = refreshArmyModal;
-  });
-  document.querySelectorAll('[data-inf]').forEach(b => b.onclick = () => { document.getElementById('infInput').value = b.dataset.inf; refreshArmyModal(); });
-  document.querySelectorAll('[data-tank]').forEach(b => b.onclick = () => { document.getElementById('tankInput').value = b.dataset.tank; refreshArmyModal(); });
-  document.querySelectorAll('[data-ship]').forEach(b => b.onclick = () => { document.getElementById('shipInput').value = b.dataset.ship; refreshArmyModal(); });
-  document.querySelectorAll('[data-arty]').forEach(b => b.onclick = () => { document.getElementById('artyInput').value = b.dataset.arty; refreshArmyModal(); });
-  document.querySelectorAll('[data-aa]').forEach(b => b.onclick = () => { document.getElementById('aaInput').value = b.dataset.aa; refreshArmyModal(); });
-  document.querySelectorAll('[data-air]').forEach(b => b.onclick = () => { document.getElementById('airInput').value = b.dataset.air; refreshArmyModal(); });
-
-  document.getElementById('infMaxBtn').onclick = () => {
-    const st = nationState[playerNation];
-    document.getElementById('infInput').value = Math.max(100, Math.min(Math.floor((st.money / 18) * 1000), Math.floor(st.manpower)));
-    refreshArmyModal();
-  };
-  document.getElementById('tankMaxBtn').onclick = () => {
-    const st = nationState[playerNation];
-    document.getElementById('tankInput').value = Math.max(1, Math.min(Math.floor(st.money / 45), Math.floor(st.manpower / 60)));
-    refreshArmyModal();
-  };
-
-  function enqueueUnit(money, mp, payload, time) {
-    const st = nationState[playerNation];
-    if (!selectedProv || selectedProv.owner !== playerNation || st.money < money || st.manpower < mp) return;
-    st.money -= money; st.manpower -= mp;
-    selectedProv.queue.push({ inf: 0, tanks: 0, arty: 0, aa: 0, air: 0, warships: 0, ...payload, remaining: time, total: time });
-    updateBottomPanel();
-    armyModal.style.display = 'none';
-  }
-
-  document.getElementById('confirmInfBtn').onclick = () => {
-    const amt = Math.max(100, Math.floor(Number(document.getElementById('infInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(Math.max(2, Math.round((amt / 1000) * 18)), amt, { inf: amt }, Math.max(2.0, +((2.5 + (amt / 1000) * 0.7) * tMult).toFixed(1)));
-  };
-  document.getElementById('confirmTankBtn').onclick = () => {
-    const amt = Math.max(1, Math.floor(Number(document.getElementById('tankInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(amt * 45, amt * 60, { tanks: amt }, Math.max(3.5, +((6.0 + amt * 0.75) * tMult).toFixed(1)));
-  };
-  document.getElementById('confirmShipBtn').onclick = () => {
-    if (!isCoastalProvince(selectedProv)) return;
-    const amt = Math.max(1, Math.floor(Number(document.getElementById('shipInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(amt * 80, amt * 60, { warships: amt }, Math.max(4.0, +((7.0 + amt * 1.2) * tMult).toFixed(1)));
-  };
-  document.getElementById('confirmArtyBtn').onclick = () => {
-    const amt = Math.max(1, Math.floor(Number(document.getElementById('artyInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(amt * 35, amt * 50, { arty: amt }, Math.max(3.0, +((5.0 + amt * 0.65) * tMult).toFixed(1)));
-  };
-  document.getElementById('confirmAaBtn').onclick = () => {
-    const amt = Math.max(1, Math.floor(Number(document.getElementById('aaInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(amt * 30, amt * 40, { aa: amt }, Math.max(3.0, +((4.5 + amt * 0.6) * tMult).toFixed(1)));
-  };
-  document.getElementById('confirmAirBtn').onclick = () => {
-    const amt = Math.max(1, Math.floor(Number(document.getElementById('airInput').value) || 0));
-    const tMult = Math.max(0.5, 1 - (nationState[playerNation].research.trainFast || 0) * 0.08);
-    enqueueUnit(amt * 55, amt * 30, { air: amt }, Math.max(4.0, +((6.5 + amt * 0.8) * tMult).toFixed(1)));
-  };
-
-  // Verzweigter Research Tree (2 Slots)
-  const researchModal = document.getElementById('researchModal');
-  function renderResearchTree() {
-    const colsEl = document.getElementById('treeColumns');
-    colsEl.innerHTML = '';
-    const st = nationState[playerNation];
-    const banner = document.getElementById('resSlotBanner');
-    banner.textContent = st.activeResearches.length > 0
-      ? `⏳ Slots (${st.activeResearches.length}/2): ` + st.activeResearches.map(r => `${r.title} (${r.remaining.toFixed(1)}s)`).join(' | ')
-      : '✅ Forschungs-Slots (0/2): Beide Slots frei – Wähle bis zu 2 Forschungen gleichzeitig';
-
-    TREE_BRANCHES.forEach(branch => {
-      const bDiv = document.createElement('div');
-      bDiv.className = 'tree-branch';
-      bDiv.innerHTML = `<div class="branch-header">${branch.name}</div>`;
-
-      branch.nodes.forEach((nd, idx) => {
-        if (idx > 0) {
-          const arrow = document.createElement('div');
-          arrow.className = 'tree-connector';
-          arrow.textContent = '↓';
-          bDiv.appendChild(arrow);
-        }
-
-        const lv = st.research[nd.key] || 0;
-        const reqMet = !nd.req || (st.research[nd.req] || 0) >= 1;
-        const isMax = lv >= nd.max;
-        const cost = nd.cost(lv);
-        const dur = nd.time(lv);
-        const slotsFull = st.activeResearches.length >= 2;
-        const alreadyResearchingThis = st.activeResearches.some(r => r.key === nd.key);
-
-        const nodeEl = document.createElement('div');
-        nodeEl.className = 'tree-node ' + (lv > 0 ? 'unlocked' : (!reqMet ? 'locked' : ''));
-        nodeEl.innerHTML = `
-          <div style="font-weight:800; font-size:13px;">${nd.title} <span style="color:#38bdf8;">(${lv}/${nd.max})</span></div>
-          <div style="font-size:11px; color:#94a3b8;">${isMax ? 'Maximalstufe erreicht' : !reqMet ? '🔒 Vorherige Forschung nötig' : nd.desc(lv)}</div>
-          <button class="tech-btn" ${isMax || !reqMet || slotsFull || alreadyResearchingThis || st.money < cost ? 'disabled' : ''}>
-            ${isMax ? 'Max' : !reqMet ? 'Gesperrt' : alreadyResearchingThis ? 'Läuft...' : slotsFull ? 'Slots voll (2/2)' : `${cost}💰 | ⏱️ ${dur}s`}
-          </button>
-        `;
-        nodeEl.querySelector('button').onclick = () => {
-          if (slotsFull || alreadyResearchingThis || !reqMet || isMax || st.money < cost) return;
-          st.money -= cost;
-          st.activeResearches.push({ key: nd.key, title: `${nd.title} Lv.${lv + 1}`, remaining: dur, total: dur });
-          document.getElementById('moneyVal').textContent = Math.floor(st.money);
-          renderResearchTree();
-        };
-        bDiv.appendChild(nodeEl);
-      });
-
-      colsEl.appendChild(bDiv);
-    });
-  }
-
-  document.getElementById('openResearchBtn').onclick = () => { renderResearchTree(); researchModal.style.display = 'flex'; };
-  document.getElementById('closeResearchBtn').onclick = () => { researchModal.style.display = 'none'; };
-  researchModal.addEventListener('pointerdown', e => { if (e.target === researchModal) researchModal.style.display = 'none'; });
-
-  // Stadt, Defense, Merge, Wegpunkte
-  document.getElementById('deselectBtn').onclick = () => { selectedProv = null; waypoints = []; updateBottomPanel(); };
-  document.getElementById('toggleWpBtn').onclick = () => {
-    waypointMode = !waypointMode; waypoints = [];
-    const btn = document.getElementById('toggleWpBtn');
-    btn.textContent = waypointMode ? '📍 Wegpunkte: AN' : '📍 Wegpunkte: AUS';
-    btn.classList.toggle('active', waypointMode);
-    updateBottomPanel();
-  };
-  document.getElementById('sendWpBtn').onclick = () => {
-    if (!selectedProv || waypoints.length === 0) return;
-    const isAirOnly = selectedProv.aircraft > 0 && selectedProv.infantry === 0;
-    const isShipOnly = selectedProv.isSea && selectedProv.navalTroops[playerNation] && (selectedProv.navalTroops[playerNation].warships > 0) && (selectedProv.navalTroops[playerNation].inf === 0);
-    const route = buildFullRoute(selectedProv.id, waypoints, playerNation, isAirOnly, isShipOnly);
-    if (route.length > 0) dispatchRoute(selectedProv, route);
-    waypoints = [];
-    updateBottomPanel();
-  };
-  document.getElementById('clearWpBtn').onclick = () => { waypoints = []; updateBottomPanel(); };
-
-  document.getElementById('upgCity').onclick = () => {
-    if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.cityLevel >= 5) return;
-    const ownCount = provinces.filter(p => !p.isSea && p.owner === playerNation).length;
-    const cost = Math.round(120 * selectedProv.cityLevel * (ownCount <= 8 ? 0.75 : 1.0));
-    if (nationState[playerNation].money < cost) return;
-    nationState[playerNation].money -= cost;
-    selectedProv.cityLevel += 1;
-    selectedProv.occupiedTimer = 0; // Stadtausbau befriedet besetzte Provinz sofort
-    updateBottomPanel();
-  };
-  document.getElementById('upgDef').onclick = () => {
-    if (!selectedProv || selectedProv.owner !== playerNation || selectedProv.defLevel >= 5) return;
-    const ownCount = provinces.filter(p => !p.isSea && p.owner === playerNation).length;
-    const cost = Math.round(100 * (selectedProv.defLevel + 1) * (ownCount <= 8 ? 0.75 : 1.0));
-    if (nationState[playerNation].money < cost) return;
-    nationState[playerNation].money -= cost;
-    selectedProv.defLevel += 1;
-    updateBottomPanel();
-  };
-  document.getElementById('mergeBtn').onclick = () => {
-    if (!selectedProv || selectedProv.owner !== playerNation) return;
-    selectedProv.neighbors.forEach(nid => {
-      const nb = provinces[nid];
-      if (!nb.isSea && nb.owner === playerNation) {
-        selectedProv.infantry += nb.infantry; nb.infantry = 0;
-        selectedProv.tanks += nb.tanks; nb.tanks = 0;
-        selectedProv.artillery += nb.artillery; nb.artillery = 0;
-        selectedProv.antiAir += nb.antiAir; nb.antiAir = 0;
-      }
-    });
-    updateBottomPanel();
-  };
-
-  document.querySelectorAll('[data-pct]').forEach(btn => {
-    btn.onclick = () => {
-      movePct = parseFloat(btn.dataset.pct);
-      document.querySelectorAll('[data-pct]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    };
-  });
-  document.querySelectorAll('[data-speed]').forEach(btn => {
-    btn.onclick = () => {
-      gameSpeed = parseInt(btn.dataset.speed, 10);
-      document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    };
-  });
-
-  // Sicheres Multi-Touch- & Klick-System
-  const pointers = new Map();
-  let lastPinchDist = 0, dragMoved = false, startPos = { x: 0, y: 0 }, maxPointersInGesture = 0;
-
-  function handleTap(clientX, clientY) {
-    const wx = (clientX - cam.x) / cam.scale;
-    const wy = (clientY - cam.y) / cam.scale;
-    const STEP = window._STEP || 8;
-    const c = Math.floor(wx / STEP), r = Math.floor(wy / STEP);
-    let clicked = null;
-    if (window._provGrid && c >= 0 && c < window._cols && r >= 0 && r < window._rows) {
-      const id = window._provGrid[r * window._cols + c];
-      if (id >= 0) clicked = provinces[id];
-    }
-
-    if (!clicked) { selectedProv = null; waypoints = []; updateBottomPanel(); return; }
-    if (selectedProv && selectedProv.id === clicked.id) { selectedProv = null; waypoints = []; updateBottomPanel(); return; }
-
-    const controlsSelected = selectedProv && (
-      selectedProv.owner === playerNation ||
-      selectedProv.airOwner === playerNation ||
-      (selectedProv.isSea && selectedProv.navalTroops[playerNation])
-    );
-
-    if (controlsSelected) {
-      const seaFleet = selectedProv.isSea ? selectedProv.navalTroops[playerNation] : null;
-      const hasGround = (selectedProv.owner === playerNation && (selectedProv.infantry + selectedProv.tanks + selectedProv.artillery + selectedProv.antiAir > 0)) ||
-                        (seaFleet && (seaFleet.inf + seaFleet.tanks + seaFleet.arty + seaFleet.aa > 0));
-      const hasShipsOnly = seaFleet && (seaFleet.warships > 0) && !hasGround;
-      const hasAir = selectedProv.airOwner === playerNation && selectedProv.aircraft > 0;
-
-      if (waypointMode && (hasGround || hasShipsOnly || hasAir)) {
-        if (waypoints[waypoints.length - 1] !== clicked.id) waypoints.push(clicked.id);
-        updateBottomPanel();
-        return;
-      }
-
-      if (hasGround || hasShipsOnly || hasAir) {
-        const route = findShortestPath(selectedProv.id, clicked.id, playerNation, !hasGround && !hasShipsOnly && hasAir, hasShipsOnly);
-        if (route.length > 0) {
-          dispatchRoute(selectedProv, route);
-          return;
-        }
-      }
-    }
-
-    selectedProv = clicked;
-    waypoints = [];
-    updateBottomPanel();
-  }
-
-  canvas.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && pointers.size > 0) pointers.clear();
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    maxPointersInGesture = Math.max(maxPointersInGesture, pointers.size);
-    if (pointers.size === 1) { dragMoved = false; startPos = { x: e.clientX, y: e.clientY }; lastPinchDist = 0; }
-    else if (pointers.size === 2) {
-      dragMoved = true;
-      const [p1, p2] = [...pointers.values()];
-      lastPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-    }
-  });
-
-  canvas.addEventListener('pointermove', e => {
-    if (!pointers.has(e.pointerId)) return;
-    const prev = pointers.get(e.pointerId);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1 && maxPointersInGesture === 1) {
-      if (Math.hypot(e.clientX - startPos.x, e.clientY - startPos.y) > 9) dragMoved = true;
-      cam.x += e.clientX - prev.x;
-      cam.y += e.clientY - prev.y;
-    } else if (pointers.size >= 2) {
-      dragMoved = true;
-      const [p1, p2] = [...pointers.values()];
-      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      if (lastPinchDist > 5 && dist > 5) {
-        const factor = dist / lastPinchDist;
-        const midX = (p1.x + p2.x) / 2, midY = (p1.y + p2.y) / 2;
-        const newScale = Math.min(3.5, Math.max(0.35, cam.scale * factor));
-        cam.x = midX - (midX - cam.x) * (newScale / cam.scale);
-        cam.y = midY - (midY - cam.y) * (newScale / cam.scale);
-        cam.scale = newScale;
-      }
-      lastPinchDist = dist;
-    }
-  });
-
-  function releasePointer(e, allowTap) {
-    const wasSingleTap = allowTap && pointers.size === 1 && maxPointersInGesture === 1 && !dragMoved;
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) lastPinchDist = 0;
-    if (pointers.size === 0) {
-      maxPointersInGesture = 0;
-      if (wasSingleTap) handleTap(e.clientX, e.clientY);
-    }
-  }
-
-  canvas.addEventListener('pointerup', e => releasePointer(e, true));
-  canvas.addEventListener('pointercancel', e => releasePointer(e, false));
-  window.addEventListener('blur', () => { pointers.clear(); lastPinchDist = 0; maxPointersInGesture = 0; });
-
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    const newScale = Math.min(3.5, Math.max(0.35, cam.scale * factor));
-    cam.x = e.clientX - (e.clientX - cam.x) * (newScale / cam.scale);
-    cam.y = e.clientY - (e.clientY - cam.y) * (newScale / cam.scale);
-    cam.scale = newScale;
-  }, { passive: false });
-
-  function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-  }
-  window.addEventListener('resize', resize);
-
-  (async () => {
-    resize();
-    initMenu();
-    await buildScenarioMap('europe_modern');
-    renderCountrySelector();
-    let lastTime = performance.now();
-    function loop(now) {
-      const dt = Math.min(0.1, (now - lastTime) / 1000);
-      lastTime = now;
-      update(dt);
-      render();
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
-</body>
-</html>
+          warBtn.onclick = ()
